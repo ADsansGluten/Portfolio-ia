@@ -3,33 +3,90 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Adrien Lavigne — Étudiant Data / IA · Ynov Campus Sophia</title>
-  <meta name="description" content="Portfolio d'Adrien Lavigne, étudiant en Bachelor IA / Data à Ynov Campus Sophia. Projets, parcours (droit → IA), compétences, et un terminal interactif pour tout savoir." />
+  <title>Adrien Lavigne — Portfolio · Étudiant Data &amp; IA · Ynov Campus Sophia</title>
+  <meta name="description" content="Portfolio d'Adrien Lavigne (Lavigne Adrien), étudiant en Bachelor IA / Data à Ynov Campus Sophia : projets cloud AWS, IA, cybersécurité, badges et certifications, parcours du droit à l'IA. Retrouvez aussi Adrien Lavigne sur LinkedIn et GitHub." />
+  <meta name="author" content="Adrien Lavigne" />
+  <meta name="keywords" content="Adrien Lavigne, Lavigne Adrien, portfolio Adrien Lavigne, Adrien Lavigne LinkedIn, Adrien Lavigne GitHub, ADsansGluten, étudiant data IA, Ynov Campus Sophia, Bachelor IA Data, AWS, Claude Academy, cybersécurité, Sophia Antipolis, stage, alternance" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://adsansgluten.github.io/Portfolio-ia/" />
   <meta name="theme-color" content="#07070B" />
   <script>try{var m=localStorage.getItem("mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <!-- Liens d'identité : relient ce site aux profils d'Adrien Lavigne -->
+  <link rel="me" href="https://www.linkedin.com/in/adrien-lavigne-93197a381/" />
+  <link rel="me" href="https://github.com/ADsansGluten" />
+  <link rel="author" href="https://www.linkedin.com/in/adrien-lavigne-93197a381/" />
 
   <!-- Open Graph / Twitter -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Adrien Lavigne — Étudiant Data / IA" />
-  <meta property="og:description" content="Du droit à l'IA : projets, parcours et un terminal pour tout savoir sur moi." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Adrien Lavigne — Portfolio" />
+  <meta property="og:title" content="Adrien Lavigne — Portfolio · Étudiant Data &amp; IA" />
+  <meta property="og:description" content="Du droit à l'IA : projets cloud AWS, badges et certifications, parcours et terminal interactif. LinkedIn et GitHub d'Adrien Lavigne." />
+  <meta property="og:url" content="https://adsansgluten.github.io/Portfolio-ia/" />
+  <meta property="og:image" content="https://adsansgluten.github.io/Portfolio-ia/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Adrien Lavigne — étudiant Data et IA, Ynov Campus Sophia" />
   <meta property="og:locale" content="fr_FR" />
-  <!-- [À COMPLÉTER] og:url et og:image (1200×630) une fois le site déployé -->
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="profile:first_name" content="Adrien" />
+  <meta property="profile:last_name" content="Lavigne" />
+  <meta property="profile:username" content="ADsansGluten" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Adrien Lavigne — Portfolio · Étudiant Data &amp; IA" />
+  <meta name="twitter:description" content="Projets cloud AWS, IA et cybersécurité, badges et certifications. Adrien Lavigne, Ynov Campus Sophia." />
+  <meta name="twitter:image" content="https://adsansgluten.github.io/Portfolio-ia/og-image.jpg" />
 
-  <!-- Données structurées Person -->
+  <!-- Données structurées : personne + profil + site -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Adrien Lavigne",
-    "jobTitle": "Étudiant en Bachelor IA / Data",
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "Ynov Campus Sophia" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Université Paris 1 Panthéon-Sorbonne" },
-    "email": "mailto:adrien.lavigne@ynov.com",
-    "sameAs": [
-      "https://www.linkedin.com/in/adrien-lavigne-93197a381/",
-      "https://github.com/ADsansGluten"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://adsansgluten.github.io/Portfolio-ia/#adrien-lavigne",
+        "name": "Adrien Lavigne",
+        "givenName": "Adrien",
+        "familyName": "Lavigne",
+        "alternateName": ["Lavigne Adrien", "ADsansGluten"],
+        "url": "https://adsansgluten.github.io/Portfolio-ia/",
+        "image": "https://adsansgluten.github.io/Portfolio-ia/adrien.jpg",
+        "description": "Étudiant en Bachelor IA / Data à Ynov Campus Sophia (Sophia Antipolis). Projets cloud AWS, IA et cybersécurité ; reconversion du droit vers l'IA.",
+        "jobTitle": "Étudiant en Bachelor IA / Data",
+        "email": "mailto:adrien.lavigne@ynov.com",
+        "address": { "@type": "PostalAddress", "addressRegion": "Alpes-Maritimes", "addressCountry": "FR" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Ynov Campus Sophia" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Université Paris 1 Panthéon-Sorbonne" },
+        "knowsAbout": ["Intelligence artificielle", "Data", "Cloud AWS", "Amazon Bedrock", "Cybersécurité", "Go", "JavaScript", "Claude"],
+        "hasCredential": [
+          { "@type": "EducationalOccupationalCredential", "name": "AWS Partner: Cloud Economics Essentials", "credentialCategory": "badge" },
+          { "@type": "EducationalOccupationalCredential", "name": "Claude Code in Action (Claude Academy)", "credentialCategory": "badge" },
+          { "@type": "EducationalOccupationalCredential", "name": "Claude Code 101 (Claude Academy)", "credentialCategory": "badge" },
+          { "@type": "EducationalOccupationalCredential", "name": "Claude 101 (Claude Academy)", "credentialCategory": "badge" },
+          { "@type": "EducationalOccupationalCredential", "name": "AWS Educate: Introduction to Cloud 101", "credentialCategory": "badge", "url": "https://www.credly.com/badges/69e14a09-8d54-4f2c-ac82-ce54328f7d9f/linked_in_profile" }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/adrien-lavigne-93197a381/",
+          "https://github.com/ADsansGluten"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://adsansgluten.github.io/Portfolio-ia/#profil",
+        "url": "https://adsansgluten.github.io/Portfolio-ia/",
+        "name": "Adrien Lavigne — Portfolio",
+        "inLanguage": ["fr", "en"],
+        "mainEntity": { "@id": "https://adsansgluten.github.io/Portfolio-ia/#adrien-lavigne" },
+        "isPartOf": { "@id": "https://adsansgluten.github.io/Portfolio-ia/#site" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://adsansgluten.github.io/Portfolio-ia/#site",
+        "url": "https://adsansgluten.github.io/Portfolio-ia/",
+        "name": "Adrien Lavigne — Portfolio",
+        "inLanguage": ["fr", "en"],
+        "author": { "@id": "https://adsansgluten.github.io/Portfolio-ia/#adrien-lavigne" }
+      }
     ]
   }
   </script>
@@ -40,6 +97,13 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <noscript>
+    <p style="padding:24px;font:16px/1.5 system-ui,sans-serif;color:#eee;background:#07070b">
+      Adrien Lavigne — étudiant Data &amp; IA, Ynov Campus Sophia. Ce portfolio demande JavaScript.
+      <a href="https://www.linkedin.com/in/adrien-lavigne-93197a381/" rel="me noopener" style="color:#b794ff">LinkedIn</a> ·
+      <a href="https://github.com/ADsansGluten" rel="me noopener" style="color:#b794ff">GitHub</a>
+    </p>
+  </noscript>
   <a class="skip" href="#main">Aller au contenu</a>
 
   <!-- Preloader -->

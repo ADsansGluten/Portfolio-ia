@@ -68,6 +68,10 @@ html = html.replace(/src="((?:li\/)?[\w.-]+\.(?:jpg|webp|png))"/g, (m, f) => {
   if (WEB) {
     // Page légère : le jeu (≈0,8 Mo) n'est téléchargé qu'au clic sur « Tester le jeu ici »
     mkdirSync(new URL('../dist-web/ybot/', import.meta.url), { recursive: true });
+    // Fichiers servis à la racine du site (référencement et aperçu de partage)
+    for (const f of ['robots.txt', 'sitemap.xml', 'og-image.jpg', 'favicon.svg', 'adrien.jpg']) {
+      if (existsSync(new URL(`../public/${f}`, import.meta.url))) copyFileSync(new URL(`../public/${f}`, import.meta.url), new URL(`../dist-web/${f}`, import.meta.url));
+    }
     writeFileSync(new URL('../dist-web/ybot/wasm_exec.js', import.meta.url), rt);
     copyFileSync(new URL('../public/ybot/ybot.wasm.gz', import.meta.url), new URL('../dist-web/ybot/ybot.wasm.gz', import.meta.url));
   } else {

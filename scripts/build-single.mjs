@@ -16,7 +16,7 @@ const minCss = (code) => (esbuild ? esbuild.transformSync(code, { loader: 'css',
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const ORDER = ['utils/env', 'utils/split', 'data/en', 'utils/i18n', 'data/skills.generated', 'data/content', 'modules/preloader', 'modules/cursor', 'modules/kinetic',
-  'modules/interactions', 'modules/skills', 'modules/ybot', 'modules/projects', 'modules/timeline', 'modules/terminal',
+  'modules/interactions', 'modules/skills', 'modules/ybot', 'modules/projects', 'modules/timeline', 'modules/certs', 'modules/terminal',
   'modules/easter', 'modules/contact', 'modules/linkedin', 'modules/hero', 'main'];
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';

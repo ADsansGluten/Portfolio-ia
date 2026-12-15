@@ -300,6 +300,19 @@ code { font-family: var(--font-mono); color: var(--accent-glow); }
 .tl-item__title { font-size: clamp(22px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .tl-item__place { color: var(--accent-glow); font-size: 13px; margin: 6px 0 8px; }
 .tl-item__text { color: var(--fg-dim); max-width: 60ch; }
+
+/* ---------- Badges et certifications ---------- */
+.certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: clamp(24px, 4vh, 48px); }
+.cert { border: 1px solid var(--line-strong); border-radius: 16px; padding: 20px 22px; background: var(--glass); display: grid; gap: 8px; align-content: start; transition: border-color 0.25s, transform 0.25s; }
+.cert:hover { border-color: var(--accent); transform: translateY(-3px); }
+.cert__status { display: flex; align-items: center; gap: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-glow); }
+.cert__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.cert[data-status='wip'] { border-style: dashed; }
+.cert[data-status='wip'] .cert__status { color: var(--fg-dim); }
+.cert[data-status='wip'] .cert__dot { background: transparent; border: 1px solid var(--fg-dim); box-shadow: none; }
+.cert__title { font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.cert__issuer { font-size: 12px; color: var(--accent-glow); }
+.cert__date { font-size: 12px; color: var(--fg-dim); }
 @media (max-width: 700px) { .tl-item { grid-template-columns: 1fr; } }
 
 /* ---------- Terminal ---------- */

@@ -172,6 +172,18 @@ export const PROJECTS = [
 ];
 
 /** Parcours, du plus récent au plus ancien. kind: study | work | intern | project */
+/** Badges et certifications : « done » = obtenu, « wip » = en préparation. Les noms propres restent identiques en anglais. */
+export const CERTS = [
+  { title: 'AWS Partner : Cloud Economics Essentials', issuer: 'AWS Skill Builder', date: 'Fin nov. 2026', status: 'done' },
+  { title: 'Claude Code in Action', issuer: 'Claude Academy', date: 'Nov. 2026', status: 'done' },
+  { title: 'Claude Code 101', issuer: 'Claude Academy', date: 'Nov. 2026', status: 'done' },
+  { title: 'Claude 101', issuer: 'Claude Academy', date: 'Nov. 2026', status: 'done' },
+  { title: 'AWS Educate : Introduction to Cloud 101', issuer: 'Amazon Web Services', date: '4 nov. 2026', status: 'done' },
+  { title: 'Certification Pix', issuer: 'Pix', date: '', status: 'done' },
+  { title: 'HTB CJCA : Certified Junior Cybersecurity Associate', issuer: 'Hack The Box Academy', date: 'Parcours Junior Cybersecurity Analyst', status: 'wip' },
+  { title: 'Oracle OCI AI Foundations Associate', issuer: 'Oracle MyLearn', date: 'Examen 1Z0-1122-26', status: 'wip' },
+];
+
 export const TIMELINE = [
   { date: 'Nov 2026', kind: 'study', title: 'Badge AWS Educate — Introduction to Cloud 101', place: 'Amazon Web Services — Training Badge', text: "Bases du cloud AWS validées (4 novembre 2026), mises en pratique dans le projet Briefing finance quotidien." },
   { date: 'Sep 2026 →', kind: 'study', title: 'Bachelor 1 IA / Data', place: 'Ynov Campus Sophia — Sophia Antipolis', text: "Je rejoins le cursus Data Ingénieur / Développement IA. Mastère visé : Expert en intelligence artificielle." },
@@ -194,6 +206,7 @@ export const KB = [
   { id: 'skills', k: ['competences', 'skills', 'techno', 'stack', 'langage', 'savoir'], a: "Je suis encore en début de parcours, donc voici mon niveau réel : Canva (avancé), Word/Excel (intermédiaire), HTML/CSS, JavaScript, Go et algorithmique (débutant), Active Directory et réseau (en cours via Shieldwall). Pas de baratin : j'apprends vite et je le montre en projet." },
   { id: 'projects', k: ['projet', 'projets', 'projects', 'realise', 'portfolio', 'github', 'code'], a: "Cinq projets à voir : Briefing finance quotidien (cloud AWS, e-mail automatique chaque matin), RecrutIA (jeu narratif sur les biais d'une IA de tri de CV, en ligne), Opération Shieldwall (infra & cybersécurité, en cours), Projet RED – Mr Ybot (jeu en terminal en Go) et ce portfolio. Tape « aws », « recrutia » ou « shieldwall » pour le détail." },
   { id: 'aws', k: ['aws', 'cloud', 'briefing', 'finance', 'bedrock', 'lambda', 'badge', 'educate', 'serverless'], a: "Badge AWS Educate « Introduction to Cloud 101 » obtenu le 4 novembre 2026, puis projet Briefing finance quotidien : chaque matin en semaine, une Lambda lit des flux RSS, Amazon Bedrock résume, et l'e-mail part via SES (EventBridge, S3, SNS et CloudWatch autour). Code et guide sur mon GitHub." },
+  { id: 'badges', k: ['badge', 'badges', 'certif', 'certification', 'certifications', 'claude academy', 'pix', 'cjca', 'oracle'], a: "Obtenus : AWS Educate Cloud 101, AWS Partner Cloud Economics Essentials, trois badges Claude Academy (Claude 101, Claude Code 101, Claude Code in Action) et la certification Pix. En cours : HTB CJCA et Oracle OCI AI Foundations Associate." },
   { id: 'recrutia', k: ['recrutia', 'jeu', 'biais', 'game'], a: "RecrutIA : un jeu de 15 pages en HTML/CSS/JS où tu es data scientist et entraînes une IA de tri de CV. Trois fins, deux thèmes. Jouable sur GitHub Pages. Idée : montrer comment des données biaisées donnent une IA biaisée." },
   { id: 'shieldwall', k: ['shieldwall', 'cyber', 'cybersecurite', 'securite', 'azuria', 'reseau', 'infra', 'active', 'directory'], a: "Opération Shieldwall : projet B1 de cybersécurité, réalisé seul. Active Directory + serveur de fichiers sur VMware Workstation, maquette Packet Tracer avec VLAN. Je partais de zéro en réseau. Projet toujours en cours." },
   { id: 'exp', k: ['experience', 'experiences', 'travail', 'job', 'stage', 'stages', 'alternance'], a: "Expériences : création vidéo pour le restaurant El Nacho, vendeur CDD chez MR.Bricolage, défourneur en intérim, barman/cuisinier, arbitre national UNSS, et deux stages de découverte (immobilier à Antibes, gestion de patrimoine à Cannes)." },

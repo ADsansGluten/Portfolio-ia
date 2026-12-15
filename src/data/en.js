@@ -70,6 +70,14 @@ export const EN_UI = {
 
   // ── Projects
   'Projets.': 'Projects.',
+  'Badges et certifications.': 'Badges and certifications.',
+  'Obtenu': 'Earned',
+  'En cours': 'In progress',
+  'Fin nov. 2026': 'Late Nov 2026',
+  'Nov. 2026': 'Nov 2026',
+  '4 nov. 2026': '4 Nov 2026',
+  'Parcours Junior Cybersecurity Analyst': 'Junior Cybersecurity Analyst path',
+  'Examen 1Z0-1122-26': 'Exam 1Z0-1122-26',
   'Ouvrir': 'Open',
   'Contexte': 'Context',
   'Problème': 'Problem',
@@ -300,6 +308,7 @@ const EN_KB = {
   skills: { k: ['skills', 'skill', 'tech', 'technologies', 'stack', 'language', 'know'], a: "I'm still early in my journey, so here is my real level: Canva (advanced), Word/Excel (intermediate), HTML/CSS, JavaScript, Go and algorithms (beginner), Active Directory and networking (in progress through Shieldwall). No fluff: I learn fast and I show it through projects." },
   projects: { k: ['projects', 'project', 'built', 'portfolio', 'github', 'code', 'work'], a: "Five projects to see: Daily finance briefing (AWS cloud, automatic e-mail every morning), RecrutIA (narrative game about the bias of a CV-sorting AI, live), Operation Shieldwall (infrastructure & cybersecurity, in progress), Projet RED – Mr Ybot (terminal game in Go) and this portfolio. Type “aws”, “recrutia” or “shieldwall” for details." },
   aws: { k: ['aws', 'cloud', 'briefing', 'finance', 'bedrock', 'lambda', 'badge', 'educate', 'serverless'], a: "AWS Educate “Introduction to Cloud 101” badge earned on 4 November 2026, then the Daily finance briefing project: every weekday morning a Lambda reads RSS feeds, Amazon Bedrock summarises, and the e-mail goes out through SES (EventBridge, S3, SNS and CloudWatch around it). Code and guide on my GitHub." },
+  badges: { k: ['badge', 'badges', 'certif', 'certification', 'certifications', 'claude academy', 'pix', 'cjca', 'oracle'], a: "Earned: AWS Educate Cloud 101, AWS Partner Cloud Economics Essentials, three Claude Academy badges (Claude 101, Claude Code 101, Claude Code in Action) and the Pix certification. In progress: HTB CJCA and Oracle OCI AI Foundations Associate." },
   recrutia: { k: ['recrutia', 'game', 'bias', 'biases', 'hiring', 'recruitment'], a: "RecrutIA: a 15-page HTML/CSS/JS game where you're a data scientist training a CV-sorting AI. Three endings, two themes. Playable on GitHub Pages. The idea: show how biased data produces a biased AI." },
   shieldwall: { k: ['shieldwall', 'cyber', 'cybersecurity', 'security', 'azuria', 'network', 'networking', 'infrastructure', 'active', 'directory'], a: "Operation Shieldwall: B1 cybersecurity project, done solo. Active Directory + file server on VMware Workstation, Packet Tracer mock-up with VLANs. I started from zero in networking. Still in progress." },
   exp: { k: ['experience', 'experiences', 'jobs', 'job', 'internship', 'internships', 'work-study', 'alternance'], a: "Experience: video creation for the restaurant El Nacho, fixed-term sales assistant at MR.Bricolage, oven operator through temp work, bartender/cook, national UNSS referee, and two discovery internships (estate agency in Antibes, wealth management in Cannes)." },

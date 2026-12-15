@@ -12,6 +12,7 @@ import { initMagnetic, initSurfaces, initTheme, initAnchors, initLinkedInNudge }
 import { initSkills } from './modules/skills.js';
 import { renderProjects, openProject, syncFromHash } from './modules/projects.js';
 import { initTimeline } from './modules/timeline.js';
+import { initCerts } from './modules/certs.js';
 import { initTerminal } from './modules/terminal.js';
 import { initEasterEggs, toggleMatrix } from './modules/easter.js';
 import { initContact } from './modules/contact.js';
@@ -39,6 +40,7 @@ initKinetic();
 renderProjects(lenis);
 initLinkedIn(lenis);
 initTimeline();
+initCerts();
 initSkills({ onOpenProject: (slug) => openProject(slug) });
 initTerminal({
   toggleMatrix,

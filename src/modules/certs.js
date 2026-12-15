@@ -1,0 +1,15 @@
+import { CERTS } from '../data/content.js';
+import { tr } from '../utils/i18n.js';
+
+/** Grille des badges et certifications (obtenus puis en cours). */
+export function initCerts() {
+  const ul = document.getElementById('certs-list');
+  if (!ul) return;
+  ul.innerHTML = CERTS.map((c) => `
+    <li class="cert" data-status="${c.status}">
+      <p class="cert__status mono"><span class="cert__dot" aria-hidden="true"></span>${c.status === 'done' ? tr('Obtenu') : tr('En cours')}</p>
+      <h3 class="cert__title">${c.title}</h3>
+      <p class="cert__issuer mono">${c.issuer}</p>
+      ${c.date ? `<p class="cert__date mono">${tr(c.date)}</p>` : ''}
+    </li>`).join('');
+}

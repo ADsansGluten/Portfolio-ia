@@ -191,6 +191,7 @@ export const CERTS = [
 ];
 
 export const TIMELINE = [
+  { date: 'Nov 2026 – Janv 2027', kind: 'intern', title: 'Assistant Mentor IT', place: 'Ynov Campus — Sophia Antipolis', text: "Stage de mentorat : tutorat en peer-to-peer de la promotion précédente, conception de cours et animation de modules Cloud AWS." },
   { date: 'Nov 2026', kind: 'study', title: 'Badge AWS Educate — Introduction to Cloud 101', place: 'Amazon Web Services — Training Badge', text: "Bases du cloud AWS validées (4 novembre 2026), mises en pratique dans le projet Briefing finance quotidien." },
   { date: 'Sep 2026 →', kind: 'study', title: 'Bachelor 1 IA / Data', place: 'Ynov Campus Sophia — Sophia Antipolis', text: "Je rejoins le cursus Data Ingénieur / Développement IA. Mastère visé : Expert en intelligence artificielle." },
   { date: 'Oct 2025 – Sep 2026', kind: 'work', title: 'Social Media Video Creator', place: 'El Nacho — Station du Val Joly', text: "Média du restaurant pour optimiser le CTR ; prises de vue et montage vidéo pour les événements." },

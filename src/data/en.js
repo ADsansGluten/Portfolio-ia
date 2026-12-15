@@ -292,6 +292,7 @@ const EN_SKILLS = {
 
 /** Même ordre que TIMELINE dans content.js. */
 const EN_TIMELINE = [
+  { date: 'Nov 2026 – Jan 2027', title: 'IT Assistant Mentor', place: 'Ynov Campus — Sophia Antipolis', text: 'Mentoring internship: peer-to-peer tutoring of the previous cohort, course design and running AWS Cloud modules.' },
   { date: 'Nov 2026', title: 'AWS Educate badge — Introduction to Cloud 101', place: 'Amazon Web Services — Training Badge', text: 'AWS cloud fundamentals validated (4 November 2026), applied in the Daily finance briefing project.' },
   { date: 'Sep 2026 →', title: 'Bachelor 1 AI / Data', place: 'Ynov Campus Sophia — Sophia Antipolis', text: 'I join the Data Engineer / AI Development programme. Target Master’s: Expert in Artificial Intelligence.' },
   { date: 'Oct 2025 – Sep 2026', title: 'Social Media Video Creator', place: 'El Nacho — Station du Val Joly', text: "The restaurant's media channel, to improve click-through rate; filming and editing videos for events." },

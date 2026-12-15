@@ -22,7 +22,7 @@ function previewArt(p) {
 const escPv = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function previewHTML(p) {
   return `<div class="pv" style="--h:${p.hue}">
-    <div class="pv__art" style="background:${previewArt(p)} center / cover"><span class="pv__open mono">${tr('Ouvrir')} <b>↗</b></span></div>
+    <div class="pv__art${p.image ? ' pv__art--media' : ''}" style="background:${p.image ? `url('${p.image}') center / cover no-repeat, ` : ''}${previewArt(p)} center / cover"><span class="pv__open mono">${tr('Ouvrir')} <b>↗</b></span></div>
     <div class="pv__body">
       <div class="pv__top mono"><span>${escPv(p.index)} / ${escPv(p.year)}</span><span class="pv__status${p.live ? ' live' : ''}">${escPv(p.status)}</span></div>
       <p class="pv__title">${escPv(p.title)}</p>

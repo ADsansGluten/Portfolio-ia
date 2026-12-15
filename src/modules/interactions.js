@@ -91,7 +91,7 @@ export function initAnchors(lenis) {
 
 /** Bouton LinkedIn : un halo + un reflet attirent le regard à intervalle régulier (en continu, même après un clic). */
 export function initLinkedInNudge() {
-  const el = document.querySelector('.chip--in');
+  const el = document.querySelector('.chip--in:not(.chip--gh)');
   if (!el || reduced) return;
   let timer = 0, off = 0;
   const stopped = false;

@@ -410,6 +410,7 @@ code { font-family: var(--font-mono); color: var(--accent-glow); }
 .chip--in { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip--in b { font-weight: 700; letter-spacing: -0.02em; }
 .chip--in:hover { background: var(--accent-glow); border-color: var(--accent-glow); color: var(--on-accent); }
+@media (max-width: 1300px) { .chip--in { padding: 6px 10px; font-size: 0; gap: 0; } .chip--in b { font-size: 12px; } .chip--in span { display: none; } .nav__version { display: none; } }
 @media (max-width: 700px) { .chip--in { padding: 6px 10px; font-size: 0; gap: 0; } .chip--in b { font-size: 12px; } .chip--in span { display: none; } .nav__version { display: none; } }
 
 /* Effet d'attention : halo qui pulse + reflet qui traverse + petit rebond */

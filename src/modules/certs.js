@@ -11,5 +11,6 @@ export function initCerts() {
       <h3 class="cert__title">${c.title}</h3>
       <p class="cert__issuer mono">${c.issuer}</p>
       ${c.date ? `<p class="cert__date mono">${tr(c.date)}</p>` : ''}
+      ${c.href ? `<a class="cert__link mono" href="${c.href}" target="_blank" rel="noopener noreferrer" data-cursor="link">${tr('Vérifier le badge')} ↗</a>` : ''}
     </li>`).join('');
 }

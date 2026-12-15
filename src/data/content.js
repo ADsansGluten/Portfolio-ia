@@ -174,10 +174,10 @@ export const PROJECTS = [
 /** Parcours, du plus récent au plus ancien. kind: study | work | intern | project */
 /** Badges et certifications : « done » = obtenu, « wip » = en préparation. Les noms propres restent identiques en anglais. */
 export const CERTS = [
-  { title: 'AWS Partner : Cloud Economics Essentials', issuer: 'AWS Skill Builder', date: 'Fin nov. 2026', status: 'done' },
-  { title: 'Claude Code in Action', issuer: 'Claude Academy', date: 'Nov. 2026', status: 'done' },
-  { title: 'Claude Code 101', issuer: 'Claude Academy', date: 'Nov. 2026', status: 'done' },
-  { title: 'Claude 101', issuer: 'Claude Academy', date: 'Nov. 2026', status: 'done' },
+  { title: 'AWS Partner : Cloud Economics Essentials', issuer: 'AWS Skill Builder', date: '26 nov. 2026', status: 'done' },
+  { title: 'Claude Code in Action', issuer: 'Claude Academy', date: '16 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/517ab702af0c60e3061f2c983f11a75a' },
+  { title: 'Claude Code 101', issuer: 'Claude Academy', date: '14 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/e8d9c14470d21a366ed61327bb42b291' },
+  { title: 'Claude 101', issuer: 'Claude Academy', date: '14 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/f5d03876f63d7222d5da19e352236b68' },
   { title: 'AWS Educate : Introduction to Cloud 101', issuer: 'Amazon Web Services', date: '4 nov. 2026', status: 'done' },
   { title: 'Certification Pix', issuer: 'Pix', date: '', status: 'done' },
   { title: 'HTB CJCA : Certified Junior Cybersecurity Associate', issuer: 'Hack The Box Academy', date: 'Parcours Junior Cybersecurity Analyst', status: 'wip' },

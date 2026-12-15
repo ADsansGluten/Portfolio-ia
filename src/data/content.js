@@ -174,11 +174,11 @@ export const PROJECTS = [
 /** Parcours, du plus récent au plus ancien. kind: study | work | intern | project */
 /** Badges et certifications : « done » = obtenu, « wip » = en cours, « soon » = à venir (pas encore commencé). Les noms propres restent identiques en anglais. */
 export const CERTS = [
-  { title: 'AWS Partner : Cloud Economics Essentials', issuer: 'AWS Skill Builder', date: '26 nov. 2026', status: 'done' },
+  { title: 'AWS Partner : Cloud Economics Essentials', issuer: 'AWS Skill Builder', date: '26 nov. 2026', status: 'done', image: 'ybot/aws-cloud-economics.webp', imageAlt: 'Certificat de réussite AWS Partner : Cloud Economics Essentials (Français), décerné à Adrien Lavigne le 26 novembre 2026' },
   { title: 'Claude Code in Action', issuer: 'Claude Academy', date: '16 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/517ab702af0c60e3061f2c983f11a75a' },
   { title: 'Claude Code 101', issuer: 'Claude Academy', date: '14 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/e8d9c14470d21a366ed61327bb42b291' },
   { title: 'Claude 101', issuer: 'Claude Academy', date: '14 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/f5d03876f63d7222d5da19e352236b68' },
-  { title: 'AWS Educate : Introduction to Cloud 101', issuer: 'Amazon Web Services', date: '4 nov. 2026', status: 'done' },
+  { title: 'AWS Educate : Introduction to Cloud 101', issuer: 'Amazon Web Services', date: '4 nov. 2026', status: 'done', href: 'https://www.credly.com/badges/69e14a09-8d54-4f2c-ac82-ce54328f7d9f/linked_in_profile' },
   { title: 'Certification Pix', issuer: 'Pix', date: '', status: 'done' },
   { title: 'HTB CJCA : Certified Junior Cybersecurity Associate', issuer: 'Hack The Box Academy', date: 'Parcours Junior Cybersecurity Analyst', status: 'wip' },
   { title: 'Oracle OCI AI Foundations Associate', issuer: 'Oracle MyLearn', date: 'Examen 1Z0-1122-26', status: 'wip' },

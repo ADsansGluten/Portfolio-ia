@@ -79,6 +79,7 @@ export const EN_UI = {
   '14 nov. 2026': '14 Nov 2026',
   '4 nov. 2026': '4 Nov 2026',
   'Vérifier le badge': 'Verify the badge',
+  'Certificat de réussite AWS Partner : Cloud Economics Essentials (Français), décerné à Adrien Lavigne le 26 novembre 2026': 'AWS Partner: Cloud Economics Essentials (French) completion certificate awarded to Adrien Lavigne on 26 November 2026',
   'Parcours Junior Cybersecurity Analyst': 'Junior Cybersecurity Analyst path',
   'Examen 1Z0-1122-26': 'Exam 1Z0-1122-26',
   'Ouvrir': 'Open',

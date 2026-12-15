@@ -7,7 +7,7 @@ export function initCerts() {
   if (!ul) return;
   ul.innerHTML = CERTS.map((c) => `
     <li class="cert" data-status="${c.status}">
-      <p class="cert__status mono"><span class="cert__dot" aria-hidden="true"></span>${c.status === 'done' ? tr('Obtenu') : tr('En cours')}</p>
+      <p class="cert__status mono"><span class="cert__dot" aria-hidden="true"></span>${{ done: tr('Obtenu'), wip: tr('En cours'), soon: tr('À venir') }[c.status]}</p>
       <h3 class="cert__title">${c.title}</h3>
       <p class="cert__issuer mono">${c.issuer}</p>
       ${c.date ? `<p class="cert__date mono">${tr(c.date)}</p>` : ''}

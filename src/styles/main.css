@@ -310,6 +310,11 @@ code { font-family: var(--font-mono); color: var(--accent-glow); }
 .cert[data-status='wip'] { border-style: dashed; }
 .cert[data-status='wip'] .cert__status { color: var(--fg-dim); }
 .cert[data-status='wip'] .cert__dot { background: transparent; border: 1px solid var(--fg-dim); box-shadow: none; }
+.cert[data-status='soon'] { opacity: 0.5; border-style: dotted; }
+.cert[data-status='soon']:hover { opacity: 0.7; border-color: var(--line-strong); transform: none; }
+.cert[data-status='soon'] .cert__status { color: var(--fg-dim); }
+.cert[data-status='soon'] .cert__dot { background: transparent; border: 1px solid var(--fg-dim); box-shadow: none; }
+.cert[data-status='soon'] .cert__issuer { color: var(--fg-dim); }
 .cert__title { font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .cert__issuer { font-size: 12px; color: var(--accent-glow); }
 .cert__date { font-size: 12px; color: var(--fg-dim); }

@@ -73,6 +73,7 @@ export const EN_UI = {
   'Badges et certifications.': 'Badges and certifications.',
   'Obtenu': 'Earned',
   'En cours': 'In progress',
+  'À venir': 'Coming soon',
   '26 nov. 2026': '26 Nov 2026',
   '16 nov. 2026': '16 Nov 2026',
   '14 nov. 2026': '14 Nov 2026',

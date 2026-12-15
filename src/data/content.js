@@ -172,7 +172,7 @@ export const PROJECTS = [
 ];
 
 /** Parcours, du plus récent au plus ancien. kind: study | work | intern | project */
-/** Badges et certifications : « done » = obtenu, « wip » = en préparation. Les noms propres restent identiques en anglais. */
+/** Badges et certifications : « done » = obtenu, « wip » = en cours, « soon » = à venir (pas encore commencé). Les noms propres restent identiques en anglais. */
 export const CERTS = [
   { title: 'AWS Partner : Cloud Economics Essentials', issuer: 'AWS Skill Builder', date: '26 nov. 2026', status: 'done' },
   { title: 'Claude Code in Action', issuer: 'Claude Academy', date: '16 nov. 2026', status: 'done', href: 'https://academy.claude.com/verify/517ab702af0c60e3061f2c983f11a75a' },
@@ -182,6 +182,12 @@ export const CERTS = [
   { title: 'Certification Pix', issuer: 'Pix', date: '', status: 'done' },
   { title: 'HTB CJCA : Certified Junior Cybersecurity Associate', issuer: 'Hack The Box Academy', date: 'Parcours Junior Cybersecurity Analyst', status: 'wip' },
   { title: 'Oracle OCI AI Foundations Associate', issuer: 'Oracle MyLearn', date: 'Examen 1Z0-1122-26', status: 'wip' },
+  { title: 'Fortinet NSE 1', issuer: 'Fortinet Training Institute', date: '', status: 'soon' },
+  { title: 'Fortinet NSE 2', issuer: 'Fortinet Training Institute', date: '', status: 'soon' },
+  { title: 'Fortinet NSE 3', issuer: 'Fortinet Training Institute', date: '', status: 'soon' },
+  { title: 'Building with the Claude API', issuer: 'Claude Academy', date: '', status: 'soon' },
+  { title: 'Kaggle : Python', issuer: 'Kaggle Learn', date: '', status: 'soon' },
+  { title: 'Kaggle : Intro to Machine Learning', issuer: 'Kaggle Learn', date: '', status: 'soon' },
 ];
 
 export const TIMELINE = [

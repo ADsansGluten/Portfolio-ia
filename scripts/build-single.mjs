@@ -3,6 +3,7 @@
 //         node scripts/build-single.mjs --web   →   dist-web/ (page légère + ybot/ chargé au clic) pour GitHub Pages
 // Si esbuild est installé (npm i esbuild, ou variable ESBUILD=/chemin/vers/esbuild), JS et CSS sont minifiés : aucun changement visuel.
 // GSAP, Lenis et Three.js sont chargés depuis des CDN au moment de l'ouverture de la page.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -70,6 +71,7 @@ html = html.replace(/src="((?:li\/)?[\w.-]+\.(?:jpg|webp|png))"/g, (m, f) => {
   if (WEB) {
     // Page légère : le jeu (≈0,8 Mo) n'est téléchargé qu'au clic sur « Tester le jeu ici »
     mkdirSync(new URL('../dist-web/ybot/', import.meta.url), { recursive: true });
+    execFileSync(process.execPath, [new URL('./build-arbre.mjs', import.meta.url).pathname], { stdio: 'inherit' }); // test : arbre de compétences 3D (arbre.html)
     for (const n of IMAGES) copyFileSync(new URL(`../public/ybot/${n}.webp`, import.meta.url), new URL(`../dist-web/ybot/${n}.webp`, import.meta.url));
     // Fichiers servis à la racine du site (référencement et aperçu de partage)
     for (const f of ['robots.txt', 'sitemap.xml', 'og-image.jpg', 'favicon.svg', 'adrien.jpg']) {

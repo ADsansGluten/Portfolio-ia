@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Arbre de compétences (test 3D) · Adrien Lavigne</title>
+  <meta name="description" content="Arbre de compétences en 3D d'Adrien Lavigne : les branches sont ses compétences, les racines ses projets." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#050509" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050509; --panel: rgba(13, 12, 22, 0.7); --line: rgba(255, 255, 255, 0.09); --fg: #f2f0fa; --dim: #9a97ad; --acc: #a78bfa; --warm: #f59e0b; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.45 "Space Grotesk", system-ui, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    #stage { position: fixed; inset: 0; }
+    #stage canvas { display: block; outline: none; }
+    .labels { position: absolute; inset: 0; pointer-events: none; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    .top { position: fixed; top: 0; left: 0; right: 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 18px; z-index: 6; background: linear-gradient(#050509f0, #05050900); }
+    .brand { font: 500 14px "JetBrains Mono", monospace; color: var(--fg); text-decoration: none; }
+    .brand b { color: var(--acc); font-weight: 400; }
+    .tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: 500 12px "JetBrains Mono", monospace; background: rgba(255, 255, 255, 0.04); color: var(--fg); text-decoration: none; }
+    .tab i { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 10px var(--warm); }
+    .top .sp { flex: 1; }
+    .top button, .tab { white-space: nowrap; }
+
+    .panel { position: fixed; top: 70px; z-index: 5; width: 272px; max-height: calc(100% - 92px); overflow: auto; background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px; transition: opacity 0.35s, transform 0.35s; scrollbar-width: thin; }
+    .panel.left { left: 18px; }
+    .panel.right { right: 18px; width: 224px; }
+    body.nopanels .panel { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+    h1 { font-size: 21px; margin: 0 0 3px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { color: var(--dim); font-size: 12px; margin: 0; }
+    .ttl { font: 500 10px "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin: 16px 0 7px; }
+    .cats { list-style: none; margin: 0; padding: 0; }
+    .cats li { display: flex; align-items: center; gap: 9px; padding: 5px 7px; border-radius: 9px; cursor: pointer; font-size: 13px; user-select: none; }
+    .cats li:hover { background: rgba(255, 255, 255, 0.05); }
+    .cats li.on { background: rgba(255, 255, 255, 0.09); }
+    .cats .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .cats .n { margin-left: auto; color: var(--dim); font: 400 11px "JetBrains Mono", monospace; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stats b { display: block; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+    .stats span { font-size: 10px; color: var(--dim); }
+    .sel { min-height: 64px; }
+    .sel h2 { font-size: 17px; margin: 0 0 3px; line-height: 1.25; }
+    .sel .lv { color: var(--acc); font: 400 11.5px "JetBrains Mono", monospace; }
+    .sel p { margin: 6px 0 0; color: var(--dim); font-size: 12.5px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .chip { font: 400 11px "JetBrains Mono", monospace; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: rgba(255, 255, 255, 0.04); color: var(--fg); cursor: pointer; text-decoration: none; }
+    .chip:hover { background: rgba(255, 255, 255, 0.1); }
+    .chip.go { border-color: rgba(167, 139, 250, 0.5); color: #d9ccff; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    button { font: 500 12px "JetBrains Mono", monospace; color: var(--fg); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; cursor: pointer; }
+    button:hover { background: rgba(255, 255, 255, 0.1); }
+    button.on { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm) inset; }
+    .row { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 8px; font-size: 12px; margin: 8px 0; }
+    .row input { width: 100%; accent-color: var(--warm); }
+    .list { display: flex; flex-direction: column; gap: 2px; }
+    .list button { text-align: left; background: none; border: 0; padding: 4px 2px; font-family: "Space Grotesk", sans-serif; font-size: 13px; border-radius: 6px; }
+    .list button:hover { background: rgba(255, 255, 255, 0.05); }
+    .list button.on { color: var(--warm); box-shadow: none; }
+    .hint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 4; color: var(--dim); font: 400 11px "JetBrains Mono", monospace; text-align: center; pointer-events: none; white-space: nowrap; text-shadow: 0 0 8px #000; }
+
+    .lbl { position: relative; width: 0; height: 0; }
+    .lbl > span { position: absolute; left: 12px; top: -8px; font: 500 11px "JetBrains Mono", monospace; color: #ece8ff; white-space: nowrap; pointer-events: auto; cursor: pointer; padding: 1px 5px; border-radius: 5px; text-shadow: 0 0 6px #000, 0 0 2px #000; transition: opacity 0.3s, color 0.2s, background 0.2s; }
+    .lbl > span:hover, .lbl.hot > span { background: rgba(10, 9, 18, 0.75); color: #fff; }
+    .lbl.cat > span { left: 0; transform: translateX(-50%); top: -26px; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .lbl.proj > span { left: 0; transform: translateX(-50%); top: 14px; font-weight: 700; color: #fff4e0; }
+    .lbl.dim > span { opacity: 0.16; }
+    .lbl.back:not(.hot) > span { opacity: 0.22; }
+    body.nonames .lbl.sk:not(.hot) > span { opacity: 0; pointer-events: none; }
+    body.intro .lbl > span { opacity: 0 !important; }
+
+    .fallback { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; z-index: 9; }
+    .fallback a { color: var(--acc); }
+    body.nogl .fallback { display: grid; }
+
+    @media (max-width: 820px) {
+      .panel.right { display: none; }
+      .panel.left { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 40vh; padding: 12px 14px; }
+      .panel.left .hide-m { display: none; }
+      .hint { display: none; }
+      .top { gap: 8px; padding: 0 12px; }
+      .top .hide-m { display: none; }
+      .lbl > span { font-size: 10px; }
+      #b-panels { display: none; }
+      body.nonames .lbl.proj:not(.hot) > span { opacity: 0; pointer-events: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body class="intro">
+  <div id="stage"></div>
+
+  <header class="top">
+    <a class="brand" href="./" data-t-title="back">AL<b>/</b>26</a>
+    <span class="tab"><i></i><span data-t="tab">Arbre de compétences</span></span>
+    <span class="tab hide-m mono" data-t="test">test 3D</span>
+    <span class="sp"></span>
+    <button id="b-panels" type="button" data-t="panels">Masquer les panneaux</button>
+    <a class="tab" href="./" data-t="back">← Portfolio</a>
+  </header>
+
+  <aside class="panel left" aria-label="Arbre">
+    <h1 data-t="title">Arbre de compétences</h1>
+    <p class="sub" id="sub"></p>
+    <div class="hide-m">
+      <p class="ttl" data-t="branches">Branches</p>
+      <ul class="cats" id="cats"></ul>
+      <p class="ttl" data-t="scan">Relevé</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <p class="ttl" data-t="selection">Sélection</p>
+    <div class="sel" id="sel" aria-live="polite"></div>
+  </aside>
+
+  <aside class="panel right" aria-label="Réglages">
+    <p class="ttl" style="margin-top:0" data-t="roots">Racines (projets)</p>
+    <div class="list" id="plist"></div>
+    <p class="ttl" data-t="look">Ambiance</p>
+    <div class="btns" id="looks"></div>
+    <div class="row"><span data-t="glow">Lueur</span><input id="glow" type="range" min="0" max="2.5" step="0.05" value="0.85" /></div>
+    <div class="row"><span data-t="spin">Rotation</span><input id="spin" type="range" min="0" max="2.5" step="0.05" value="0.55" /></div>
+    <p class="ttl" data-t="show">Affichage</p>
+    <div class="list">
+      <button id="b-pause" type="button" data-t="pause">Pause rotation</button>
+      <button id="b-names" type="button" class="on" data-t="names">Noms des compétences</button>
+      <button id="b-regrow" type="button" data-t="regrow">Faire repousser</button>
+      <button id="b-reset" type="button" data-t="reset">Recentrer la vue</button>
+    </div>
+  </aside>
+
+  <p class="hint" data-t="hint">Branches = compétences · racines = projets · glisse pour tourner, clique une lumière</p>
+  <div class="fallback"><p data-t="nogl">Ton navigateur n'affiche pas la 3D (WebGL). <a href="./#skills">Voir la carte des compétences classique</a>.</p></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+    // Données générées au build depuis src/data/content.js (mêmes compétences et projets que le site)
+    const ALL = /*__DATA__*/null;
+
+    const LANG = (() => {
+      try {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (q === 'fr' || q === 'en') return q;
+        const s = localStorage.getItem('lang');
+        if (s === 'fr' || s === 'en') return s;
+      } catch {}
+      return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+    })();
+    const D = ALL[LANG];
+    const T = {
+      fr: {
+        tab: 'Arbre de compétences', test: 'test 3D', panels: 'Masquer les panneaux', panelsOn: 'Afficher les panneaux', back: '← Portfolio',
+        title: 'Arbre de compétences', branches: 'Branches', scan: 'Relevé', selection: 'Sélection', roots: 'Racines (projets)', look: 'Ambiance',
+        glow: 'Lueur', spin: 'Rotation', show: 'Affichage', pause: 'Pause rotation', names: 'Noms des compétences', regrow: 'Faire repousser', reset: 'Recentrer la vue',
+        hint: 'Branches = compétences · racines = projets · glisse pour tourner, clique une lumière',
+        nogl: "Ton navigateur n'affiche pas la 3D (WebGL).", sub: (s, p, c) => `${s} compétences sur ${c} branches, nourries par ${p} projets.`,
+        st: ['compétences', 'projets', 'liens'], none: 'Rien de sélectionné', noneP: 'Survole ou clique une lumière de l’arbre, ou un projet à droite.',
+        branch: 'Branche', usedIn: 'Utilisée dans', uses: 'Compétences nourries par ce projet', noProj: 'Pas encore reliée à un projet publié.', open: 'Voir la fiche du projet ↗', all: 'Toutes les branches',
+      },
+      en: {
+        tab: 'Skills tree', test: '3D test', panels: 'Hide panels', panelsOn: 'Show panels', back: '← Portfolio',
+        title: 'Skills tree', branches: 'Branches', scan: 'Scan', selection: 'Selection', roots: 'Roots (projects)', look: 'Look',
+        glow: 'Glow', spin: 'Spin', show: 'Show', pause: 'Pause spin', names: 'Skill names', regrow: 'Regrow', reset: 'Reset view',
+        hint: 'Branches = skills · roots = projects · drag to turn, click a light',
+        nogl: 'Your browser cannot show 3D (WebGL).', sub: (s, p, c) => `${s} skills on ${c} branches, fed by ${p} projects.`,
+        st: ['skills', 'projects', 'links'], none: 'Nothing selected', noneP: 'Hover or click a light on the tree, or a project on the right.',
+        branch: 'Branch', usedIn: 'Used in', uses: 'Skills fed by this project', noProj: 'Not linked to a published project yet.', open: 'Open the project ↗', all: 'All branches',
+      },
+    }[LANG];
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-t]').forEach((e) => { const v = T[e.dataset.t]; if (typeof v === 'string') e.textContent = v; });
+    if (LANG === 'en') document.title = 'Skills tree (3D test) · Adrien Lavigne';
+
+    const $ = (id) => document.getElementById(id);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const levelScore = (t = '') => {
+      t = t.toLowerCase();
+      if (t.includes('certifi') || t.includes('avanc') || t.includes('quotidien')) return 4;
+      if (t.includes('interm') || t.includes('en pratique') || t.includes('pratique perso')) return 3;
+      if (t.includes('en cours') || t.includes('sensibil')) return 2;
+      return 1;
+    };
+
+    const CAT_ORDER = Object.keys(D.cats);
+    const LOOKS = {
+      aurora: { ai: '#a78bfa', data: '#38bdf8', dev: '#f472b6', infra: '#fbbf24', tools: '#34d399', trunk: '#fff2dc', core: '#ffae42', ground: '#8f7cf6', bg: '#050509' },
+      ember: { ai: '#ff7a45', data: '#ffb020', dev: '#ff4d6d', infra: '#ffd166', tools: '#ff9a62', trunk: '#ffe3c6', core: '#ff6a00', ground: '#ff7a45', bg: '#070403' },
+      frost: { ai: '#a5b4fc', data: '#7dd3fc', dev: '#d8b4fe', infra: '#bae6fd', tools: '#99f6e4', trunk: '#f0f9ff', core: '#5eead4', ground: '#7dd3fc', bg: '#03060a' },
+      mono: { ai: '#e7e5ee', data: '#e7e5ee', dev: '#e7e5ee', infra: '#e7e5ee', tools: '#e7e5ee', trunk: '#ffffff', core: '#ffffff', ground: '#a1a1aa', bg: '#050505' },
+    };
+    let look = 'aurora', seed = 26, filter = null, selected = null, hovered = null;
+
+    // ---------- Rendu ----------
+    const stage = $('stage');
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      if (!renderer.getContext()) throw new Error('no gl');
+    } catch (e) { document.body.classList.add('nogl'); throw e; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    stage.appendChild(renderer.domElement);
+    const labelR = new CSS2DRenderer();
+    labelR.setSize(innerWidth, innerHeight);
+    labelR.domElement.className = 'labels';
+    stage.appendChild(labelR.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
+    const home = () => {
+      const asp = innerWidth / innerHeight, d = Math.max(15.2, 5.4 / (Math.tan((21 * Math.PI) / 180) * asp));
+      return innerWidth < 820 ? { pos: new THREE.Vector3(0, 2.2 + d * 0.1, d), tgt: new THREE.Vector3(0, 1.7, 0) } : { pos: new THREE.Vector3(0, 4.9, d), tgt: new THREE.Vector3(0, 3.55, 0) };
+    };
+    camera.position.copy(home().pos);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(home().tgt);
+    controls.enableDamping = true; controls.dampingFactor = 0.06; controls.enablePan = false;
+    controls.minDistance = 5; controls.maxDistance = 48; controls.maxPolarAngle = Math.PI * 0.6; controls.minPolarAngle = Math.PI * 0.18;
+    controls.autoRotate = !reduced; controls.autoRotateSpeed = 0.55;
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.85, 0.55, 0.12);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+
+    // Halo doux (texture partagée)
+    const halo = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(255,255,255,0.55)'); r.addColorStop(0.5, 'rgba(255,255,255,0.12)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+
+    // ---------- Génération de l'arbre ----------
+    const rand = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+    const col = (h) => new THREE.Color(h);
+
+    let tree = null;          // groupe complet (reconstruit à chaque ambiance / repousse)
+    let nodes = [];           // { kind, data, pos, mesh, haloS, hit, label, cat, color }
+    let hits = [];
+    let links = null;
+    let fireflies = null;
+
+    function build() {
+      if (tree) { scene.remove(tree); tree.traverse((o) => { o.geometry?.dispose(); if (o.material && o.material !== sharedHit) o.material.dispose?.(); }); }
+      nodes = []; hits = [];
+      const L = LOOKS[look], R = rand(seed);
+      scene.background = col(L.bg);
+      tree = new THREE.Group(); scene.add(tree);
+      const pos = [], cols = [], tips = [], tipCols = [];
+      const trunkC = col(L.trunk);
+
+      const segs = (pts, c0, c1, a0, a1, copies = 1, spread = 0) => {
+        for (let k = 0; k < copies; k++) {
+          const off = k === 0 ? V() : V(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(spread);
+          for (let i = 0; i < pts.length - 1; i++) {
+            const t0 = i / (pts.length - 1), t1 = (i + 1) / (pts.length - 1);
+            const ca = c0.clone().lerp(c1, t0).multiplyScalar(a0 + (a1 - a0) * t0), cb = c0.clone().lerp(c1, t1).multiplyScalar(a0 + (a1 - a0) * t1);
+            const s0 = 1 - t0 * 0.7, s1 = 1 - t1 * 0.7;
+            pos.push(pts[i].x + off.x * s0, pts[i].y + off.y * s0, pts[i].z + off.z * s0, pts[i + 1].x + off.x * s1, pts[i + 1].y + off.y * s1, pts[i + 1].z + off.z * s1);
+            cols.push(ca.r, ca.g, ca.b, cb.r, cb.g, cb.b);
+          }
+        }
+      };
+      const curve = (p0, d0, len, curl, n, up) => {
+        const pts = [p0.clone()]; let p = p0.clone(), d = d0.clone();
+        for (let i = 0; i < n; i++) {
+          d.add(V(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(curl)); d.y += up; d.normalize();
+          p = p.clone().addScaledVector(d, len / n); pts.push(p);
+        }
+        return { pts, end: p, dir: d };
+      };
+      const tip = (p, c, a = 1) => { tips.push(p.x, p.y, p.z); const cc = c.clone().multiplyScalar(a); tipCols.push(cc.r, cc.g, cc.b); };
+      const grow = (p, d, len, depth, c, inten) => {
+        const mix = Math.min(1, 0.35 + (5 - depth) * 0.17);
+        const ca = trunkC.clone().lerp(c, mix), cb = trunkC.clone().lerp(c, Math.min(1, mix + 0.17));
+        const { pts, end, dir } = curve(p, d, len, 0.32, 5, -0.012);
+        segs(pts, ca, cb, inten, inten * 0.86, depth >= 3 ? 2 : 1, 0.035);
+        if (depth <= 0) { tip(end, c, 1.2); return; }
+        if (depth <= 2 && R() < 0.6) tip(pts[2 + ((R() * 2) | 0)], c, 0.8);
+        const kids = depth >= 4 ? 2 : R() < 0.55 ? 3 : 2;
+        for (let k = 0; k < kids; k++) {
+          const axis = V(R() - 0.5, R() * 0.4 - 0.2, R() - 0.5).normalize();
+          const nd = dir.clone().applyAxisAngle(axis, 0.32 + R() * 0.55);
+          nd.y = Math.max(nd.y, -0.35); nd.normalize();
+          grow(end, nd, len * (0.66 + R() * 0.12), depth - 1, c, inten * 0.84);
+        }
+      };
+
+      // Tronc : faisceau de fibres torsadées qui montent du cœur
+      const TOP = 2.45;
+      for (let i = 0; i < 34; i++) {
+        const a = (i / 34) * Math.PI * 2 + R() * 0.3, r0 = 0.32 + R() * 0.3, tw = 0.9 + R() * 0.6, pts = [];
+        for (let s = 0; s <= 14; s++) {
+          const t = s / 14, rr = r0 + (0.07 - r0) * Math.min(1, t * 1.35) + Math.sin(t * 9 + i) * 0.015 + (t > 0.86 ? (t - 0.86) * 2.2 : 0);
+          const an = a + t * tw;
+          pts.push(V(Math.cos(an) * rr, t * TOP, Math.sin(an) * rr));
+        }
+        segs(pts, col(L.core).lerp(trunkC, 0.55), trunkC, 0.3, 0.5);
+      }
+
+      // Cœur lumineux à la base
+      const coreM = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshBasicMaterial({ color: col(L.core).multiplyScalar(1.6) }));
+      coreM.position.set(0, 0.16, 0); tree.add(coreM);
+      const coreS = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: col(L.core), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.95 }));
+      coreS.scale.setScalar(1.5); coreS.position.copy(coreM.position); tree.add(coreS);
+
+      // Branches maîtresses : une par catégorie, avec un houppier procédural et une brindille par compétence
+      CAT_ORDER.forEach((cat, ci) => {
+        const c = col(L[cat]);
+        const phi = (ci / CAT_ORDER.length) * Math.PI * 2 + 0.35;
+        const out = V(Math.cos(phi), 0, Math.sin(phi));
+        const start = V(Math.cos(phi) * 0.1, TOP - 0.05, Math.sin(phi) * 0.1);
+        const sp = curve(start, out.clone().multiplyScalar(0.82).add(V(0, 1, 0)).normalize(), 3.6, 0.05, 16, -0.034);
+        segs(sp.pts, trunkC.clone().lerp(c, 0.25), trunkC.clone().lerp(c, 0.8), 0.55, 0.45, 4, 0.06);
+        const at = (t) => { const f = t * (sp.pts.length - 1), i = Math.min(sp.pts.length - 2, Math.floor(f)); return sp.pts[i].clone().lerp(sp.pts[i + 1], f - i); };
+        const dirAt = (t) => { const f = t * (sp.pts.length - 1), i = Math.min(sp.pts.length - 2, Math.floor(f)); return sp.pts[i + 1].clone().sub(sp.pts[i]).normalize(); };
+        // houppier décoratif
+        [0.22, 0.42, 0.62, 0.8].forEach((t, k) => {
+          const d = dirAt(t).add(V(0, 0.75, 0)).applyAxisAngle(V(0, 1, 0), (k % 2 ? 1 : -1) * (0.35 + R() * 0.4)).normalize();
+          grow(at(t), d, 1.15 + R() * 0.3, 4, c, 0.42);
+        });
+        grow(sp.end, sp.dir.clone().add(V(0, 0.4, 0)).normalize(), 1.1, 4, c, 0.42);
+
+        // compétences
+        const kids = D.skills.filter((s) => s.cat === cat);
+        kids.forEach((s, j) => {
+          const t = 0.3 + 0.6 * ((j + 0.5) / kids.length);
+          const u = kids.length > 1 ? j / (kids.length - 1) - 0.5 : 0;
+          const az = phi + u * 1.05, rr = 3.25 + (j % 2) * 0.75 + R() * 0.2;
+          const target = V(Math.cos(az) * rr, 4.15 + (j % 3) * 0.62 + R() * 0.25, Math.sin(az) * rr);
+          const a0 = at(t), ctl = a0.clone().lerp(target, 0.5).add(V(0, 0.55, 0));
+          const pts = new THREE.QuadraticBezierCurve3(a0, ctl, target).getPoints(12).map((p, k, arr) => (k && k < arr.length - 1 ? p.add(V(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(0.06)) : p));
+          segs(pts, trunkC.clone().lerp(c, 0.55), c, 0.6, 1.0, 2, 0.02);
+          // petit bouquet autour de la compétence
+          for (let q = 0; q < 3; q++) grow(target, target.clone().sub(a0).normalize().add(V(R() - 0.5, 0.6, R() - 0.5)).normalize(), 0.32, 2, c, 0.32);
+          const sc = levelScore(s.levelFr);
+          addNode({ kind: 'skill', data: s, cat, pos: target, color: c, r: 0.055 + sc * 0.022, glow: 0.42 + sc * 0.11 });
+        });
+        // étiquette de branche
+        const lp = V(Math.cos(phi) * 4.1, 6.55, Math.sin(phi) * 4.1);
+        const el = document.createElement('div'); el.className = 'lbl cat'; el.dataset.cat = cat;
+        el.innerHTML = `<span style="color:${L[cat]}">${D.cats[cat].label}</span>`;
+        el.firstChild.addEventListener('click', () => setFilter(filter === cat ? null : cat));
+        const lo = new CSS2DObject(el); lo.position.copy(lp); tree.add(lo);
+      });
+
+      // Racines = projets, posés en couronne au pied de l'arbre
+      const P = D.projects;
+      P.forEach((p, i) => {
+        const a = (i / P.length) * Math.PI * 2 + 0.6, rr = 2.7;
+        const end = V(Math.cos(a) * rr, 0.32, Math.sin(a) * rr);
+        const pts = [];
+        for (let s = 0; s <= 18; s++) {
+          const t = s / 18, r = 0.15 + t * (rr - 0.15), an = a - 0.35 * Math.sin(t * Math.PI) + (R() - 0.5) * 0.04;
+          pts.push(V(Math.cos(an) * r, 0.05 + Math.sin(t * Math.PI) * 0.12 + t * 0.2, Math.sin(an) * r));
+        }
+        pts[pts.length - 1] = end;
+        segs(pts, col(L.core), trunkC.clone().lerp(col(L.core), 0.4), 0.42, 0.3, 3, 0.05);
+        addNode({ kind: 'proj', data: p, pos: end, color: trunkC.clone().lerp(col(L.core), 0.35), r: 0.12, glow: 0.7 });
+      });
+
+      // Sol : anneaux concentriques
+      const ringG = new THREE.Group();
+      for (let i = 0; i < 18; i++) {
+        const r = 0.45 + i * 0.27, pts = [];
+        for (let s = 0; s <= 128; s++) { const a = (s / 128) * Math.PI * 2; pts.push(V(Math.cos(a) * r, 0, Math.sin(a) * r)); }
+        const g = new THREE.BufferGeometry().setFromPoints(pts);
+        ringG.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: col(L.ground), transparent: true, opacity: 0.32 * (1 - i / 18) + 0.03, blending: THREE.AdditiveBlending, depthWrite: false })));
+      }
+      ringG.position.y = 0.01; tree.add(ringG);
+
+      // Tout le bois de l'arbre en un seul objet (rapide)
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+      tree.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false })));
+      const tg = new THREE.BufferGeometry();
+      tg.setAttribute('position', new THREE.Float32BufferAttribute(tips, 3));
+      tg.setAttribute('color', new THREE.Float32BufferAttribute(tipCols, 3));
+      tree.add(new THREE.Points(tg, new THREE.PointsMaterial({ size: 0.075, map: halo, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+      // Lucioles
+      const fp = [];
+      for (let i = 0; i < 420; i++) { const a = R() * Math.PI * 2, r = 1 + R() * 5.2; fp.push(Math.cos(a) * r, 0.6 + R() * 6.4, Math.sin(a) * r); }
+      const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+      fireflies = new THREE.Points(fg, new THREE.PointsMaterial({ size: 0.04, map: halo, color: col(L.trunk), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+      tree.add(fireflies);
+
+      links = new THREE.Group(); tree.add(links);
+      renderPanels(); applyState();
+    }
+
+    const sharedHit = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false });
+    function addNode(n) {
+      const isP = n.kind === 'proj';
+      n.mesh = new THREE.Mesh(isP ? new THREE.OctahedronGeometry(n.r) : new THREE.SphereGeometry(n.r, 18, 12), new THREE.MeshBasicMaterial({ color: n.color.clone().multiplyScalar(isP ? 1.5 : 2.2), transparent: true }));
+      n.mesh.position.copy(n.pos); tree.add(n.mesh);
+      n.haloS = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: n.color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 }));
+      n.haloS.scale.setScalar(n.glow); n.haloS.position.copy(n.pos); tree.add(n.haloS);
+      n.hit = new THREE.Mesh(new THREE.SphereGeometry(isP ? 0.34 : 0.26, 8, 6), sharedHit);
+      n.hit.position.copy(n.pos); n.hit.userData.node = n; tree.add(n.hit); hits.push(n.hit);
+      const el = document.createElement('div'); el.className = 'lbl ' + (isP ? 'proj' : 'sk');
+      const sp = document.createElement('span'); sp.textContent = isP ? n.data.title : n.data.label; el.appendChild(sp);
+      sp.addEventListener('pointerenter', () => setHover(n)); sp.addEventListener('pointerleave', () => setHover(null));
+      sp.addEventListener('click', (e) => { e.stopPropagation(); select(selected === n ? null : n); });
+      n.label = new CSS2DObject(el); n.label.position.copy(n.pos); tree.add(n.label);
+      n.base = n.glow;
+      nodes.push(n);
+    }
+
+    // ---------- Liens, sélection, filtre ----------
+    const related = (n) => {
+      if (!n) return [];
+      if (n.kind === 'skill') return nodes.filter((m) => m.kind === 'proj' && n.data.projects.includes(m.data.slug));
+      return nodes.filter((m) => m.kind === 'skill' && m.data.projects.includes(n.data.slug));
+    };
+    function drawLinks(n) {
+      links.children.slice().forEach((o) => { links.remove(o); o.geometry.dispose(); o.material.dispose(); });
+      if (!n) return;
+      related(n).forEach((m) => {
+        const a = n.pos, b = m.pos, mid = a.clone().add(b).multiplyScalar(0.5);
+        const ctl = V(mid.x * 1.35, Math.max(a.y, b.y) * 0.55 + 0.9, mid.z * 1.35);
+        const pts = new THREE.QuadraticBezierCurve3(a, ctl, b).getPoints(48);
+        const c = (n.kind === 'skill' ? n.color : m.color).clone().multiplyScalar(1.6);
+        links.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })));
+      });
+    }
+    function applyState() {
+      const focus = selected || hovered, rel = new Set(related(focus));
+      nodes.forEach((n) => {
+        const inFilter = !filter || (n.kind === 'skill' ? n.cat === filter : D.skills.some((s) => s.cat === filter && s.projects.includes(n.data.slug)));
+        const on = n === focus || rel.has(n);
+        const dim = (filter && !inFilter) || (focus && !on);
+        n.targetGlow = n.base * (n === focus ? 1.8 : on ? 1.35 : dim ? 0.35 : 1);
+        n.mesh.material.opacity = dim ? 0.35 : 1;
+        n.label.element.classList.toggle('dim', !!dim);
+        n.label.element.classList.toggle('hot', n === focus || (!!focus && on));
+      });
+      tree.children.forEach((o) => { if (o.element?.classList.contains('cat')) o.element.classList.toggle('dim', !!filter && o.element.dataset.cat !== filter); });
+      drawLinks(focus);
+      renderSel();
+      document.querySelectorAll('#cats li').forEach((li) => li.classList.toggle('on', li.dataset.cat === filter));
+      document.querySelectorAll('#plist button').forEach((b) => b.classList.toggle('on', selected?.kind === 'proj' && selected.data.slug === b.dataset.slug));
+    }
+    function select(n) { selected = n; applyState(); }
+    function setHover(n) { if (hovered === n) return; hovered = n; renderer.domElement.style.cursor = n ? 'pointer' : ''; applyState(); }
+    function setFilter(c) { filter = c; if (selected && c && selected.kind === 'skill' && selected.cat !== c) selected = null; applyState(); }
+
+    function chip(text, onClick, cls = 'chip') { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', onClick); return b; }
+    function renderSel() {
+      const box = $('sel'), n = selected || hovered; box.innerHTML = '';
+      if (!n) { box.innerHTML = `<h2>${T.none}</h2><p>${T.noneP}</p>`; return; }
+      const h = document.createElement('h2');
+      const chips = document.createElement('div'); chips.className = 'chips';
+      if (n.kind === 'skill') {
+        h.textContent = n.data.label; box.appendChild(h);
+        const lv = document.createElement('div'); lv.className = 'lv'; lv.textContent = `${T.branch} ${D.cats[n.cat].label} · ${n.data.level}`; box.appendChild(lv);
+        const p = document.createElement('p'); p.textContent = n.data.projects.length ? T.usedIn : T.noProj; box.appendChild(p);
+        related(n).forEach((m) => chips.appendChild(chip(m.data.title, () => select(m))));
+      } else {
+        h.textContent = n.data.full; box.appendChild(h);
+        const p = document.createElement('p'); p.textContent = T.uses; box.appendChild(p);
+        related(n).forEach((m) => chips.appendChild(chip(m.data.label, () => select(m))));
+        const a = document.createElement('a'); a.className = 'chip go'; a.href = './#/projet/' + n.data.slug; a.textContent = T.open; chips.appendChild(a);
+      }
+      box.appendChild(chips);
+    }
+    function renderPanels() {
+      const L = LOOKS[look];
+      $('sub').textContent = T.sub(D.skills.length, D.projects.length, CAT_ORDER.length);
+      const ul = $('cats'); ul.innerHTML = '';
+      CAT_ORDER.forEach((c) => {
+        const li = document.createElement('li'); li.dataset.cat = c;
+        li.innerHTML = `<span class="dot" style="background:${L[c]};box-shadow:0 0 10px ${L[c]}"></span>${D.cats[c].label}<span class="n">${D.skills.filter((s) => s.cat === c).length}</span>`;
+        li.addEventListener('click', () => setFilter(filter === c ? null : c)); ul.appendChild(li);
+      });
+      const nl = D.skills.reduce((a, s) => a + s.projects.length, 0);
+      $('stats').innerHTML = [D.skills.length, D.projects.length, nl].map((v, i) => `<div><b>${v}</b><span>${T.st[i]}</span></div>`).join('');
+      const pl = $('plist'); pl.innerHTML = '';
+      nodes.filter((n) => n.kind === 'proj').forEach((n) => {
+        const b = chip(n.data.title, () => select(selected === n ? null : n), ''); b.dataset.slug = n.data.slug;
+        b.addEventListener('pointerenter', () => setHover(n)); b.addEventListener('pointerleave', () => setHover(null)); pl.appendChild(b);
+      });
+      const lk = $('looks'); lk.innerHTML = '';
+      Object.keys(LOOKS).forEach((k) => { const b = chip(k[0].toUpperCase() + k.slice(1), () => { look = k; keep(); build(); }, look === k ? 'on' : ''); lk.appendChild(b); });
+    }
+    // garde la sélection quand on reconstruit l'arbre
+    let keepSel = null;
+    function keep() { keepSel = selected ? { kind: selected.kind, id: selected.kind === 'skill' ? selected.data.id : selected.data.slug } : null; selected = hovered = null; }
+    const _build = build;
+    build = function () { _build(); if (keepSel) { selected = nodes.find((n) => n.kind === keepSel.kind && (n.data.id || n.data.slug) === keepSel.id) || null; keepSel = null; applyState(); } };
+
+    // ---------- Pointeur ----------
+    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+    let down = null;
+    const pick = (e) => {
+      const r = renderer.domElement.getBoundingClientRect();
+      ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ptr, camera);
+      return ray.intersectObjects(hits, false)[0]?.object.userData.node || null;
+    };
+    renderer.domElement.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) setHover(pick(e)); });
+    renderer.domElement.addEventListener('pointerleave', () => setHover(null));
+    renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+      const n = pick(e); select(n && n !== selected ? n : null);
+    });
+
+    // ---------- Réglages ----------
+    $('glow').addEventListener('input', (e) => { bloom.strength = +e.target.value; });
+    $('spin').addEventListener('input', (e) => { controls.autoRotateSpeed = +e.target.value; });
+    $('b-pause').addEventListener('click', (e) => { controls.autoRotate = !controls.autoRotate; e.currentTarget.classList.toggle('on', !controls.autoRotate); });
+    $('b-names').addEventListener('click', (e) => { document.body.classList.toggle('nonames'); e.currentTarget.classList.toggle('on', !document.body.classList.contains('nonames')); });
+    $('b-panels').addEventListener('click', (e) => { const off = document.body.classList.toggle('nopanels'); e.currentTarget.textContent = off ? T.panelsOn : T.panels; });
+    $('b-reset').addEventListener('click', () => { const h = home(); flyTo = { from: camera.position.clone(), to: h.pos, t: 0 }; controls.target.copy(h.tgt); });
+    $('b-regrow').addEventListener('click', () => { seed += 1; keep(); build(); startGrow(); });
+    if (reduced) $('b-pause').classList.add('on');
+    if (innerWidth < 820) { document.body.classList.add('nonames'); $('b-names').classList.remove('on'); }
+
+    // ---------- Animation ----------
+    let growT = 1, flyTo = null;
+    const startGrow = () => { growT = reduced ? 1 : 0; document.body.classList.toggle('intro', !reduced); };
+    const clock = new THREE.Clock(), tmp = new THREE.Vector3();
+    function frame() {
+      const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
+      if (growT < 1) {
+        growT = Math.min(1, growT + dt / 2.6);
+        const e = 1 - Math.pow(1 - growT, 3);
+        tree.scale.set(0.15 + 0.85 * e, Math.max(0.02, e), 0.15 + 0.85 * e);
+        if (growT > 0.75) document.body.classList.remove('intro');
+      }
+      if (flyTo) { flyTo.t = Math.min(1, flyTo.t + dt * 1.6); camera.position.lerpVectors(flyTo.from, flyTo.to, 1 - Math.pow(1 - flyTo.t, 3)); if (flyTo.t >= 1) flyTo = null; }
+      nodes.forEach((n, i) => {
+        const tw = reduced ? 1 : 1 + Math.sin(time * 1.6 + i * 1.3) * 0.08;
+        const cur = n.haloS.scale.x, tgt = (n.targetGlow ?? n.base) * tw;
+        n.haloS.scale.setScalar(cur + (tgt - cur) * Math.min(1, dt * 8));
+        if (n.kind === 'proj' && !reduced) n.mesh.rotation.y += dt * 0.8;
+      });
+      const d0 = camera.position.distanceTo(controls.target);
+      nodes.forEach((n) => { tmp.setFromMatrixPosition(n.mesh.matrixWorld).applyMatrix4(camera.matrixWorldInverse); n.label.element.classList.toggle('back', -tmp.z > d0 + 0.9); });
+      if (fireflies && !reduced) { fireflies.rotation.y -= dt * 0.03; fireflies.material.opacity = 0.42 + Math.sin(time * 0.9) * 0.14; }
+      controls.update();
+      composer.render();
+      labelR.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    addEventListener('resize', () => {
+      const w = innerWidth, h = innerHeight;
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h); composer.setSize(w, h); labelR.setSize(w, h); bloom.resolution.set(w, h);
+    });
+
+    build();
+    startGrow();
+    window.__tree = { setGrown: () => { growT = 1; tree.scale.set(1, 1, 1); document.body.classList.remove('intro'); }, select: (id) => select(nodes.find((n) => n.data.id === id || n.data.slug === id) || null), controls };
+    frame();
+  </script>
+</body>
+</html>

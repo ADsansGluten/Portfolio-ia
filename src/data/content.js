@@ -62,15 +62,15 @@ export const PROJECTS = [
     summary:
       "D'une machine virtuelle Windows 11 vierge à un poste conforme : 19 points de sécurité, chacun prouvé par une capture commentée.",
     context:
-      "Projet de Bachelor 1 à Ynov (administration de postes clients). Scénario : préparer le poste CTS-COM-03 de l'entreprise fictive Contoso pour un service commercial, dans une VM VMware.",
+      "Évaluation finale du module « Virtualisation et Administration Poste Client » (Bachelor 1, Ynov Sophia). Scénario : préparer le poste CTS-COM-03 de l'entreprise fictive Contoso pour un service commercial, dans une VM VMware.",
     problem:
       "Comment livrer un poste que l'on peut réellement défendre : droits limités par métier, traces des tentatives d'intrusion, disque chiffré, réseau fermé par défaut, et surtout une preuve vérifiable pour chaque réglage ?",
     solution:
       "Dossier C:\\Commercial protégé en NTFS (héritage coupé, contrôle total pour SYSTEM et Administrateurs, modification pour le groupe local commerciaux). Comptes standard séparés d'un compte administrateur : le contrôle de compte d'utilisateur (UAC) demande bien les identifiants. Pare-feu Windows actif sur les trois profils avec une règle de blocage Telnet, serveur web IIS installé en PowerShell avec une page d'intranet, audit des échecs d'ouverture de session (événement 4625) et chiffrement BitLocker de C: avec TPM et clé de récupération gardée hors de la VM.",
     result:
-      "Checklist de conformité de 19 points, avec un contrôle global refait après redémarrage : pare-feu en Block, IIS et Defender relancés seuls, BitLocker en FullyEncrypted, ACL inchangées. Un test de moindre privilège (accès refusé à un utilisateur hors groupe) et un échec de connexion volontaire visible dans les journaux complètent le dossier.",
+      "Checklist de conformité : 19 points sur 19 validés, avec un contrôle global refait après redémarrage : pare-feu en Block, IIS et Defender relancés seuls, BitLocker en FullyEncrypted, ACL inchangées. Un test de moindre privilège (accès refusé à un utilisateur hors groupe) et un échec de connexion volontaire visible dans les journaux complètent le dossier.",
     stack: ['Windows 11', 'VMware', 'NTFS / icacls', 'UAC', 'Pare-feu', 'IIS', 'Audit', 'BitLocker', 'PowerShell'],
-    links: [],
+    links: [{ label: 'Code, scripts et checklist', href: 'https://github.com/ADsansGluten/windows11-poste-securise' }],
     image: 'ybot/windows-hardening-cover.webp',
     imageCaption: 'le projet en une image : ACL, moindre privilège, UAC, intranet IIS, audit 4625 et BitLocker',
     imageAlt: 'Montage de captures PowerShell : permissions NTFS, accès refusé, invite UAC, intranet IIS, événement 4625 et BitLocker sur le poste CTS-COM-03',

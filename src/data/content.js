@@ -54,8 +54,35 @@ export const SKILLS = {
 
 export const PROJECTS = [
   {
-    slug: 'briefing-aws',
+    slug: 'windows-hardening',
     index: '01',
+    title: 'Déployer et sécuriser un poste Windows 11',
+    kicker: 'Administration Windows · sécurité du poste · VMware',
+    year: '2026',
+    status: 'Terminé',
+    summary:
+      "D'une machine virtuelle Windows 11 vierge à un poste conforme : 19 points de sécurité, chacun prouvé par une capture commentée.",
+    context:
+      "Projet de Bachelor 1 à Ynov (administration de postes clients). Scénario : préparer le poste CTS-COM-03 de l'entreprise fictive Contoso pour un service commercial, dans une VM VMware.",
+    problem:
+      "Comment livrer un poste que l'on peut réellement défendre : droits limités par métier, traces des tentatives d'intrusion, disque chiffré, réseau fermé par défaut, et surtout une preuve vérifiable pour chaque réglage ?",
+    solution:
+      "Dossier C:\\Commercial protégé en NTFS (héritage coupé, contrôle total pour SYSTEM et Administrateurs, modification pour le groupe local commerciaux). Comptes standard séparés d'un compte administrateur : le contrôle de compte d'utilisateur (UAC) demande bien les identifiants. Pare-feu Windows actif sur les trois profils avec une règle de blocage Telnet, serveur web IIS installé en PowerShell avec une page d'intranet, audit des échecs d'ouverture de session (événement 4625) et chiffrement BitLocker de C: avec TPM et clé de récupération gardée hors de la VM.",
+    result:
+      "Checklist de conformité de 19 points, avec un contrôle global refait après redémarrage : pare-feu en Block, IIS et Defender relancés seuls, BitLocker en FullyEncrypted, ACL inchangées. Un test de moindre privilège (accès refusé à un utilisateur hors groupe) et un échec de connexion volontaire visible dans les journaux complètent le dossier.",
+    stack: ['Windows 11', 'VMware', 'NTFS / icacls', 'UAC', 'Pare-feu', 'IIS', 'Audit', 'BitLocker', 'PowerShell'],
+    links: [],
+    image: 'ybot/windows-hardening-cover.webp',
+    imageCaption: 'le projet en une image : ACL, moindre privilège, UAC, intranet IIS, audit 4625 et BitLocker',
+    imageAlt: 'Montage de captures PowerShell : permissions NTFS, accès refusé, invite UAC, intranet IIS, événement 4625 et BitLocker sur le poste CTS-COM-03',
+    image2: 'ybot/windows-hardening-controle.webp',
+    image2Caption: 'le contrôle global après redémarrage, commenté point par point',
+    image2Alt: 'Contrôle après redémarrage : pare-feu en Block sur les trois profils, IIS et Defender démarrés, C: chiffré par BitLocker, ACL de C:\\Commercial inchangée',
+    hue: 215,
+  },
+  {
+    slug: 'briefing-aws',
+    index: '02',
     title: 'Briefing finance quotidien',
     kicker: 'Cloud AWS · serverless · IA générative',
     year: '2026',
@@ -82,7 +109,7 @@ export const PROJECTS = [
   },
   {
     slug: 'recrutia',
-    index: '02',
+    index: '03',
     title: 'RecrutIA',
     kicker: 'Jeu narratif · HTML / CSS / JS',
     year: '2026',
@@ -109,7 +136,7 @@ export const PROJECTS = [
   },
   {
     slug: 'shieldwall',
-    index: '03',
+    index: '04',
     title: 'Opération Shieldwall',
     kicker: 'Infra & cybersécurité · Ynov B1',
     year: '2026',
@@ -129,7 +156,7 @@ export const PROJECTS = [
   },
   {
     slug: 'portfolio',
-    index: '04',
+    index: '05',
     title: 'Ce portfolio',
     kicker: 'Creative dev · Vite · WebGL',
     year: '2026',
@@ -151,7 +178,7 @@ export const PROJECTS = [
     image: 'ybot/ybot-shot.webp',
     imageCaption: 'un combat dans Mr Ybot',
     imageAlt: 'Capture du jeu Mr Ybot : un combat au tour par tour contre un Training Malware, dans le terminal',
-    index: '05',
+    index: '06',
     title: 'Projet RED — Mr Ybot',
     kicker: 'Jeu en terminal · Go',
     year: '2026',
@@ -212,6 +239,7 @@ export const KB = [
   { id: 'now', k: ['actuellement', 'currently', 'now', 'formation', 'etudes', 'ynov', 'ecole'], a: "En formation à Ynov Campus Sophia (B1 IA / Data). Je suis à la recherche d'un stage ou d'une alternance, et j'apprends en parallèle Go, le développement web et les bases de l'infrastructure sécurisée." },
   { id: 'skills', k: ['competences', 'skills', 'techno', 'stack', 'langage', 'savoir'], a: "Je suis encore en début de parcours, donc voici mon niveau réel : Canva (avancé), Word/Excel (intermédiaire), HTML/CSS, JavaScript, Go et algorithmique (débutant), Active Directory et réseau (en cours via Shieldwall). Pas de baratin : j'apprends vite et je le montre en projet." },
   { id: 'projects', k: ['projet', 'projets', 'projects', 'realise', 'portfolio', 'github', 'code'], a: "Cinq projets à voir : Briefing finance quotidien (cloud AWS, e-mail automatique chaque matin), RecrutIA (jeu narratif sur les biais d'une IA de tri de CV, en ligne), Opération Shieldwall (infra & cybersécurité, en cours), Projet RED – Mr Ybot (jeu en terminal en Go) et ce portfolio. Tape « aws », « recrutia » ou « shieldwall » pour le détail." },
+  { id: 'windows', k: ['windows', 'windows 11', 'durcissement', 'hardening', 'bitlocker', 'uac', 'ntfs', 'iis', 'pare-feu', 'firewall', 'poste', 'vmware', 'audit', '4625'], a: "Projet « Déployer et sécuriser un poste Windows 11 » (Ynov B1) : une VM VMware transformée en poste conforme, 19 points de sécurité avec une preuve pour chacun : permissions NTFS par groupe, moindre privilège, UAC, pare-feu, IIS, audit des échecs de connexion (événement 4625) et BitLocker avec TPM." },
   { id: 'aws', k: ['aws', 'cloud', 'briefing', 'finance', 'bedrock', 'lambda', 'badge', 'educate', 'serverless'], a: "Badge AWS Educate « Introduction to Cloud 101 » obtenu le 4 novembre 2026, puis projet Briefing finance quotidien : chaque matin en semaine, une Lambda lit des flux RSS, Amazon Bedrock résume, et l'e-mail part via SES (EventBridge, S3, SNS et CloudWatch autour). Code et guide sur mon GitHub." },
   { id: 'badges', k: ['badge', 'badges', 'certif', 'certification', 'certifications', 'claude academy', 'pix', 'cjca', 'oracle'], a: "Obtenus : AWS Educate Cloud 101, AWS Partner Cloud Economics Essentials, trois badges Claude Academy (Claude 101, Claude Code 101, Claude Code in Action) et la certification Pix. En cours : HTB CJCA et Oracle OCI AI Foundations Associate." },
   { id: 'recrutia', k: ['recrutia', 'jeu', 'biais', 'game'], a: "RecrutIA : un jeu de 15 pages en HTML/CSS/JS où tu es data scientist et entraînes une IA de tri de CV. Trois fins, deux thèmes. Jouable sur GitHub Pages. Idée : montrer comment des données biaisées donnent une IA biaisée." },

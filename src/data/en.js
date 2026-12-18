@@ -203,6 +203,20 @@ export const EN_UI = {
 };
 
 const EN_PROJECTS = {
+  'windows-hardening': {
+    title: 'Deploy and secure a Windows 11 workstation',
+    kicker: 'Windows administration · workstation security · VMware',
+    status: 'Done',
+    summary: 'From a blank Windows 11 virtual machine to a compliant workstation: 19 security points, each one proven by an annotated screenshot.',
+    context: 'Year-1 Bachelor project at Ynov (client workstation administration). Scenario: prepare the CTS-COM-03 workstation of the fictional company Contoso for a sales team, in a VMware VM.',
+    problem: 'How do you deliver a workstation you can actually defend: rights limited by role, traces of intrusion attempts, an encrypted disk, a network closed by default, and above all verifiable proof for every setting?',
+    solution: 'C:\\Commercial protected with NTFS (inheritance cut, full control for SYSTEM and Administrators, modify for the local group commerciaux). Standard accounts kept apart from an administrator account: User Account Control (UAC) really asks for credentials. Windows firewall on for all three profiles with a Telnet block rule, IIS web server installed with PowerShell and an intranet page, auditing of failed sign-ins (event 4625) and BitLocker encryption of C: with TPM and a recovery key kept outside the VM.',
+    result: 'A 19-point compliance checklist, with a global check redone after reboot: firewall on Block, IIS and Defender restarted by themselves, BitLocker FullyEncrypted, ACLs unchanged. A least-privilege test (access denied to a user outside the group) and a deliberate failed sign-in visible in the logs complete the file.',
+    imageCaption: 'the project in one picture: ACLs, least privilege, UAC, IIS intranet, event 4625 and BitLocker',
+    imageAlt: 'Montage of PowerShell screenshots: NTFS permissions, access denied, UAC prompt, IIS intranet, event 4625 and BitLocker on the CTS-COM-03 workstation',
+    image2Caption: 'the global check after reboot, commented point by point',
+    image2Alt: 'Check after reboot: firewall on Block for all three profiles, IIS and Defender running, C: encrypted with BitLocker, C:\\Commercial ACL unchanged',
+  },
   'briefing-aws': {
     title: 'Daily finance briefing',
     kicker: 'AWS cloud · serverless · generative AI',
@@ -313,6 +327,7 @@ const EN_KB = {
   skills: { k: ['skills', 'skill', 'tech', 'technologies', 'stack', 'language', 'know'], a: "I'm still early in my journey, so here is my real level: Canva (advanced), Word/Excel (intermediate), HTML/CSS, JavaScript, Go and algorithms (beginner), Active Directory and networking (in progress through Shieldwall). No fluff: I learn fast and I show it through projects." },
   projects: { k: ['projects', 'project', 'built', 'portfolio', 'github', 'code', 'work'], a: "Five projects to see: Daily finance briefing (AWS cloud, automatic e-mail every morning), RecrutIA (narrative game about the bias of a CV-sorting AI, live), Operation Shieldwall (infrastructure & cybersecurity, in progress), Projet RED – Mr Ybot (terminal game in Go) and this portfolio. Type “aws”, “recrutia” or “shieldwall” for details." },
   aws: { k: ['aws', 'cloud', 'briefing', 'finance', 'bedrock', 'lambda', 'badge', 'educate', 'serverless'], a: "AWS Educate “Introduction to Cloud 101” badge earned on 4 November 2026, then the Daily finance briefing project: every weekday morning a Lambda reads RSS feeds, Amazon Bedrock summarises, and the e-mail goes out through SES (EventBridge, S3, SNS and CloudWatch around it). Code and guide on my GitHub." },
+  windows: { k: ['windows', 'windows 11', 'hardening', 'bitlocker', 'uac', 'ntfs', 'iis', 'firewall', 'workstation', 'vmware', 'audit', '4625'], a: "Project “Deploy and secure a Windows 11 workstation” (Ynov Year 1): a VMware VM turned into a compliant workstation, 19 security points with proof for each: NTFS permissions by group, least privilege, UAC, firewall, IIS, failed sign-in auditing (event 4625) and BitLocker with TPM." },
   badges: { k: ['badge', 'badges', 'certif', 'certification', 'certifications', 'claude academy', 'pix', 'cjca', 'oracle'], a: "Earned: AWS Educate Cloud 101, AWS Partner Cloud Economics Essentials, three Claude Academy badges (Claude 101, Claude Code 101, Claude Code in Action) and the Pix certification. In progress: HTB CJCA and Oracle OCI AI Foundations Associate." },
   recrutia: { k: ['recrutia', 'game', 'bias', 'biases', 'hiring', 'recruitment'], a: "RecrutIA: a 15-page HTML/CSS/JS game where you're a data scientist training a CV-sorting AI. Three endings, two themes. Playable on GitHub Pages. The idea: show how biased data produces a biased AI." },
   shieldwall: { k: ['shieldwall', 'cyber', 'cybersecurity', 'security', 'azuria', 'network', 'networking', 'infrastructure', 'active', 'directory'], a: "Operation Shieldwall: B1 cybersecurity project, done solo. Active Directory + file server on VMware Workstation, Packet Tracer mock-up with VLANs. I started from zero in networking. Still in progress." },

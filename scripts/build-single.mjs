@@ -31,7 +31,9 @@ let js = ORDER.map((f) => {
   return `/* ───── ${f} ───── */\n${s}`;
 }).join('\n');
 
-for (const n of ['ybot-shot', 'recrutia-shot', 'aws-briefing-architecture', 'aws-badge-cloud-101', 'aws-cloud-economics', 'windows-hardening-cover', 'windows-hardening-controle']) {
+const IMAGES = ['ybot-shot', 'recrutia-shot', 'aws-briefing-architecture', 'aws-badge-cloud-101', 'aws-cloud-economics', 'windows-hardening-cover', 'windows-hardening-controle'];
+for (const n of IMAGES) {
+  if (WEB) continue; // version web : les images restent des fichiers (ybot/NAME.webp), chargés à la demande → page bien plus légère
   const shot = readFileSync(new URL(`../public/ybot/${n}.webp`, import.meta.url)).toString('base64');
   js = js.replace(`'ybot/${n}.webp'`, `'data:image/webp;base64,${shot}'`);
 }
@@ -68,6 +70,7 @@ html = html.replace(/src="((?:li\/)?[\w.-]+\.(?:jpg|webp|png))"/g, (m, f) => {
   if (WEB) {
     // Page légère : le jeu (≈0,8 Mo) n'est téléchargé qu'au clic sur « Tester le jeu ici »
     mkdirSync(new URL('../dist-web/ybot/', import.meta.url), { recursive: true });
+    for (const n of IMAGES) copyFileSync(new URL(`../public/ybot/${n}.webp`, import.meta.url), new URL(`../dist-web/ybot/${n}.webp`, import.meta.url));
     // Fichiers servis à la racine du site (référencement et aperçu de partage)
     for (const f of ['robots.txt', 'sitemap.xml', 'og-image.jpg', 'favicon.svg', 'adrien.jpg']) {
       if (existsSync(new URL(`../public/${f}`, import.meta.url))) copyFileSync(new URL(`../public/${f}`, import.meta.url), new URL(`../dist-web/${f}`, import.meta.url));

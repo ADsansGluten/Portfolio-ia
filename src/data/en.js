@@ -205,6 +205,7 @@ export const EN_UI = {
 const EN_PROJECTS = {
   'windows-hardening': {
     title: 'Deploy and secure a Windows 11 workstation',
+    short: 'Secured Windows 11 workstation',
     kicker: 'Windows administration · workstation security · VMware',
     status: 'Done',
     summary: 'From a blank Windows 11 virtual machine to a compliant workstation: 19 security points, each one proven by an annotated screenshot.',
@@ -296,7 +297,11 @@ const EN_SKILLS = {
     aws: { level: 'hands-on (finance briefing)' },
     bedrock: { level: 'learning' },
     ad: { level: 'in progress (Shieldwall)' },
-    vmware: { level: 'in progress (Shieldwall)' },
+    vmware: { level: 'hands-on (Shieldwall, secured Windows 11 workstation)' },
+    win11: { label: 'Windows 11 (administration)', level: 'hands-on (secured workstation)' },
+    powershell: { level: 'hands-on (administration, scripts)' },
+    ntfs: { label: 'NTFS permissions / UAC', level: 'hands-on (secured workstation)' },
+    bitlocker: { label: 'BitLocker / firewall', level: 'hands-on (secured workstation)' },
     ptracer: { level: 'in progress (Shieldwall)' },
     canva: { level: 'advanced' },
     office: { level: 'intermediate' },

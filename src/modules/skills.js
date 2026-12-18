@@ -39,7 +39,7 @@ export function initSkills({ onOpenProject }) {
   const add = (n) => { nodes.push(n); byId.set(n.id, n); return n; };
   const center = add({ id: 'me', type: 'me', label: 'AL', r: 24 });
   Object.entries(SKILLS.categories).forEach(([key, c]) => add({ id: 'cat:' + key, type: 'cat', cat: key, label: c.label, r: 13 }));
-  PROJECTS.forEach((p) => add({ id: 'proj:' + p.slug, type: 'proj', label: p.title, slug: p.slug, r: 10 }));
+  PROJECTS.forEach((p) => add({ id: 'proj:' + p.slug, type: 'proj', label: p.short || p.title, slug: p.slug, r: 10 }));
   SKILLS.nodes.forEach((s) => add({ id: s.id, type: 'skill', label: s.label, cat: s.cat, level: s.level, score: levelScore(s.levelFr), projects: s.projects, r: 4.5 + levelScore(s.levelFr) * 1.5 }));
   nodes.forEach((n, i) => { n.phase = i * 1.7; n.delay = n.type === 'me' ? 0 : n.type === 'cat' ? 120 : n.type === 'proj' ? 420 : 280 + (i % 9) * 55; });
 
@@ -94,24 +94,30 @@ export function initSkills({ onOpenProject }) {
       const a = -Math.PI / 2 + (i / cats.length) * Math.PI * 2;
       c.bx = cx + Math.cos(a) * rx; c.by = cy + Math.sin(a) * ry; c.dir = a;
       const kids = nodes.filter((n) => n.type === 'skill' && n.cat === c.cat);
-      const m = kids.length, spread = m > 1 ? Math.min(0.75, 2.1 / m) : 0;
+      const m = kids.length, spread = m > 1 ? Math.min(0.75, (m > 6 ? 2.8 : 2.1) / m) : 0;
+      const a0 = m > 6 ? a + ((Math.cos(a) >= 0 ? 0 : Math.PI) - a) * 0.3 : a; // gros groupe : on l'oriente vers le côté, il y a plus de place qu'en bas
       kids.forEach((k, j) => {
-        const aa = a + (j - (m - 1) / 2) * spread;
-        const R = unit * (96 + (j % 2) * 34);
+        const aa = a0 + (j - (m - 1) / 2) * spread;
+        const R = m > 6 ? unit * (92 + (j % 3) * 42) : unit * (96 + (j % 2) * 34);
         k.bx = c.bx + Math.cos(aa) * R; k.by = c.by + Math.sin(aa) * R;
       });
     });
     const projs = nodes.filter((n) => n.type === 'proj');
     projs.forEach((p, i) => {
       const a = (i / projs.length) * Math.PI * 2 + 0.5;
-      const pr = small ? 74 : Math.max(66, Math.min(W, H) * 0.11); p.bx = cx + Math.cos(a) * pr; p.by = cy + Math.sin(a) * pr;
+      const pr0 = small ? 74 : Math.max(78, Math.min(W, H) * 0.12), pr = pr0 * (1 + (i % 2) * (small ? 0.5 : 0.95)); p.bx = cx + Math.cos(a) * pr; p.by = cy + Math.sin(a) * pr;
     });
     // Relaxation : écarte les nœuds trop proches, garde tout dans le cadre
-    const minD = (a, b) => (a.type === 'me' || b.type === 'me' ? 70 : small ? 52 : 70) * (a.type === 'proj' || b.type === 'proj' ? 0.9 : 1);
+    const minD = (a, b) => (a.type === 'me' || b.type === 'me' ? 70 : small ? 52 : a.type === 'skill' && b.type === 'skill' ? 78 : 70) * (a.type === 'proj' || b.type === 'proj' ? 0.9 : 1);
     for (let it = 0; it < 90; it++) {
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
         if (a.type === 'me' && b.type === 'proj' || a.type === 'proj' && b.type === 'me') continue;
+        if (a.type === 'skill' && b.type === 'skill') { // étiquettes : si elles se chevauchent à l'écran, on écarte les points verticalement
+          const ext = (n) => { const w = labelW(n) + n.r + 8, al = n.align || (n.bx >= center.x ? 'left' : 'right'); return al === 'left' ? [n.bx - n.r, n.bx + w] : [n.bx - w, n.bx + n.r]; };
+          const ea = ext(a), eb = ext(b), vy = b.by - a.by;
+          if (ea[0] < eb[1] && eb[0] < ea[1] && Math.abs(vy) < 17) { const f = (17 - Math.abs(vy)) / 2 * (vy >= 0 ? 1 : -1); a.by -= f; b.by += f; }
+        }
         let dx = b.bx - a.bx, dy = b.by - a.by; const d = Math.hypot(dx, dy) || 0.01, m = minD(a, b);
         if (d < m) { const f = (m - d) / 2; dx /= d; dy /= d; if (a.type !== 'me') { a.bx -= dx * f; a.by -= dy * f; } if (b.type !== 'me') { b.bx += dx * f; b.by += dy * f; } }
       }

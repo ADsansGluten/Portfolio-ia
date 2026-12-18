@@ -192,9 +192,12 @@
     <!-- 02 SKILLS -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <p class="label mono">02 / SKILLS</p>
-      <h2 class="h2" id="skills-title" data-kinetic>Carte de mes compétences.</h2>
-      <p class="lead">Survole ou clique un nœud : le réseau s'illumine avec les projets qui l'utilisent. La taille d'un point reflète le niveau (indicatif), tel que je le décris dans mon CV, sans gonflette. Les pastilles filtrent par catégorie.</p>
-      <div class="skills glass">
+      <h2 class="h2" id="skills-title" data-kinetic>Arbre de mes compétences.</h2>
+      <p class="lead">Chaque branche est une famille de compétences, chaque lumière une compétence, et les racines sont mes projets. Clique une lumière : elle se relie aux projets qui l'utilisent. La taille reflète le niveau (indicatif), tel que je le décris dans mon CV, sans gonflette. Glisse pour faire tourner l'arbre.</p>
+      <div class="skills3d" id="skills3d">
+        <iframe title="Arbre de compétences en 3D" loading="lazy" allow="fullscreen"></iframe>
+      </div>
+      <div class="skills glass" id="skills-classic" hidden>
         <div class="skills__stage">
           <div class="skills__filters mono" id="skills-filters" role="group" aria-label="Filtrer par catégorie"></div>
           <canvas id="skills-canvas" class="skills__canvas" role="img" aria-label="Graphe interactif des compétences par catégorie : IA/ML, Data, Dev, Cyber/Infra, Outils"></canvas>

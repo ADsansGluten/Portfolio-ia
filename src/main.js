@@ -10,6 +10,7 @@ import { initCursor } from './modules/cursor.js';
 import { initKinetic, heroIntro, heroPrep } from './modules/kinetic.js';
 import { initMagnetic, initSurfaces, initTheme, initAnchors, initLinkedInNudge } from './modules/interactions.js';
 import { initSkills } from './modules/skills.js';
+import { initSkills3d } from './modules/skills3d.js';
 import { renderProjects, openProject, syncFromHash } from './modules/projects.js';
 import { initTimeline } from './modules/timeline.js';
 import { initCerts } from './modules/certs.js';
@@ -41,7 +42,7 @@ renderProjects(lenis);
 initLinkedIn(lenis);
 initTimeline();
 initCerts();
-initSkills({ onOpenProject: (slug) => openProject(slug) });
+initSkills3d({ lenis, onOpenProject: (slug) => openProject(slug), fallback: () => initSkills({ onOpenProject: (slug) => openProject(slug) }) });
 initTerminal({
   toggleMatrix,
   toggleTheme: () => document.getElementById('theme-toggle').click(),

@@ -17,7 +17,7 @@ const minCss = (code) => (esbuild ? esbuild.transformSync(code, { loader: 'css',
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const ORDER = ['utils/env', 'utils/split', 'data/en', 'utils/i18n', 'data/content', 'modules/preloader', 'modules/cursor', 'modules/kinetic',
-  'modules/interactions', 'modules/skills', 'modules/ybot', 'modules/projects', 'modules/timeline', 'modules/certs', 'modules/terminal',
+  'modules/interactions', 'modules/skills', 'modules/ybot', 'modules/projects', 'modules/skills3d', 'modules/timeline', 'modules/certs', 'modules/terminal',
   'modules/easter', 'modules/contact', 'modules/linkedin', 'modules/hero', 'main'];
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
@@ -68,10 +68,14 @@ html = html.replace(/src="((?:li\/)?[\w.-]+\.(?:jpg|webp|png))"/g, (m, f) => {
   const rtSrc = readFileSync(new URL('../public/ybot/wasm_exec.js', import.meta.url), 'utf8');
   const rt = minJs(rtSrc);
   if (rt.includes('</script')) throw new Error('wasm_exec.js contient </script');
+  execFileSync(process.execPath, [new URL('./build-arbre.mjs', import.meta.url).pathname], { stdio: 'inherit' }); // arbre de compétences 3D (arbre.html)
+  if (!WEB) { // fichier unique : l'arbre est incrusté (base64) et chargé dans le cadre via srcdoc
+    const arbre = readFileSync(new URL('../dist-web/arbre.html', import.meta.url)).toString('base64');
+    html = html.replace('</body>', () => `<script type="text/plain" id="arbre-b64">${arbre}</script>\n</body>`);
+  }
   if (WEB) {
     // Page légère : le jeu (≈0,8 Mo) n'est téléchargé qu'au clic sur « Tester le jeu ici »
     mkdirSync(new URL('../dist-web/ybot/', import.meta.url), { recursive: true });
-    execFileSync(process.execPath, [new URL('./build-arbre.mjs', import.meta.url).pathname], { stdio: 'inherit' }); // test : arbre de compétences 3D (arbre.html)
     for (const n of IMAGES) copyFileSync(new URL(`../public/ybot/${n}.webp`, import.meta.url), new URL(`../dist-web/ybot/${n}.webp`, import.meta.url));
     // Fichiers servis à la racine du site (référencement et aperçu de partage)
     for (const f of ['robots.txt', 'sitemap.xml', 'og-image.jpg', 'favicon.svg', 'adrien.jpg']) {

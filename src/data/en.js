@@ -50,9 +50,9 @@ export const EN_UI = {
   'FR natif · ES B1+ · EN B1-': 'FR native · ES B1+ · EN B1-',
 
   // ── Skills
-  'Carte de mes compétences.': 'My skills map.',
-  "Survole ou clique un nœud : le réseau s'illumine avec les projets qui l'utilisent. La taille d'un point reflète le niveau (indicatif), tel que je le décris dans mon CV, sans gonflette. Les pastilles filtrent par catégorie.":
-    "Hover or click a node: the network lights up with the projects that use it. A dot's size reflects the level (indicative), as I describe it in my CV, no inflating. The chips filter by category.",
+  'Arbre de mes compétences.': 'My skills tree.',
+  "Chaque branche est une famille de compétences, chaque lumière une compétence, et les racines sont mes projets. Clique une lumière : elle se relie aux projets qui l'utilisent. La taille reflète le niveau (indicatif), tel que je le décris dans mon CV, sans gonflette. Glisse pour faire tourner l'arbre.": "Each branch is a family of skills, each light a skill, and the roots are my projects. Click a light: it links up to the projects that use it. Size reflects the level (indicative), as I describe it in my CV, no inflating. Drag to turn the tree.",
+  'Arbre de compétences en 3D': '3D skills tree',
   'Filtrer par catégorie': 'Filter by category',
   'Graphe interactif des compétences par catégorie : IA/ML, Data, Dev, Cyber/Infra, Outils': 'Interactive skills graph by category: AI/ML, Data, Dev, Cyber/Infra, Tools',
   '// sélection': '// selection',

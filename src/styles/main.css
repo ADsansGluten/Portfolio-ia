@@ -524,6 +524,10 @@ code { font-family: var(--font-mono); color: var(--accent-glow); }
 @media (max-width: 860px) { .skills__filters { gap: 5px; } .sk-chip { font-size: 10.5px; padding: 4px 9px 4px 7px; } .skills__hint { display: none; } }
 
 .skills__panel [hidden] { display: none !important; }
+.skills3d { position: relative; height: min(820px, 90vh); min-height: 620px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #050509; }
+.skills3d iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.skills3d[hidden], .skills[hidden] { display: none !important; }
+@media (max-width: 860px) { .skills3d { height: 640px; min-height: 0; } }
 
 /* ───── Terminal « Tester le jeu » (Mr Ybot en WebAssembly) ───── */
 .ybot { position: fixed; inset: 0; z-index: 1800; display: grid; place-items: center; padding: clamp(10px, 3vw, 40px); background: rgba(5, 5, 9, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
